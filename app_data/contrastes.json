@@ -1,0 +1,429 @@
+{
+ "h1": [
+  {
+   "rival": "Transformer",
+   "diferencia": 0.0049791937586968,
+   "p_max_holm": 0.01999800019998,
+   "rechaza_las_tres": true,
+   "efecto_cliff": "despreciable",
+   "cliff": 0.0114464099895941
+  },
+  {
+   "rival": "KAN",
+   "diferencia": -0.0004004095943892,
+   "p_max_holm": 1.0,
+   "rechaza_las_tres": false,
+   "efecto_cliff": "despreciable",
+   "cliff": 0.0010405827263267
+  },
+  {
+   "rival": "TCN",
+   "diferencia": 0.0032339617351112,
+   "p_max_holm": 0.15998400159984,
+   "rechaza_las_tres": false,
+   "efecto_cliff": "despreciable",
+   "cliff": 0.0052029136316337
+  },
+  {
+   "rival": "STGCN",
+   "diferencia": -0.0058579663328007,
+   "p_max_holm": 0.0512948705129487,
+   "rechaza_las_tres": false,
+   "efecto_cliff": "despreciable",
+   "cliff": -0.0150884495317377
+  },
+  {
+   "rival": "Chronos",
+   "diferencia": -0.1723504563027287,
+   "p_max_holm": 0.0011998800119988,
+   "rechaza_las_tres": true,
+   "efecto_cliff": "pequeño",
+   "cliff": -0.163891779396462
+  },
+  {
+   "rival": "GRU",
+   "diferencia": -0.0037346178081276,
+   "p_max_holm": 1.0,
+   "rechaza_las_tres": false,
+   "efecto_cliff": "despreciable",
+   "cliff": -0.023933402705515
+  },
+  {
+   "rival": "Informer",
+   "diferencia": -0.0003609474921298,
+   "p_max_holm": 1.0,
+   "rechaza_las_tres": false,
+   "efecto_cliff": "despreciable",
+   "cliff": -0.0083246618106139
+  },
+  {
+   "rival": "DLinear",
+   "diferencia": -0.0018840653534697,
+   "p_max_holm": 0.991100889911009,
+   "rechaza_las_tres": false,
+   "efecto_cliff": "despreciable",
+   "cliff": -0.0088449531737773
+  },
+  {
+   "rival": "Moirai",
+   "diferencia": -0.3150354080585479,
+   "p_max_holm": 0.0011998800119988,
+   "rechaza_las_tres": true,
+   "efecto_cliff": "mediano",
+   "cliff": -0.3777315296566077
+  },
+  {
+   "rival": "PatchTST",
+   "diferencia": 0.0001972856251221,
+   "p_max_holm": 1.0,
+   "rechaza_las_tres": false,
+   "efecto_cliff": "despreciable",
+   "cliff": -0.005723204994797
+  },
+  {
+   "rival": "Ridge",
+   "diferencia": 0.0015296974834211,
+   "p_max_holm": 1.0,
+   "rechaza_las_tres": false,
+   "efecto_cliff": "despreciable",
+   "cliff": -0.0067637877211238
+  },
+  {
+   "rival": "Gradient_boosting",
+   "diferencia": -0.0031022815961407,
+   "p_max_holm": 1.0,
+   "rechaza_las_tres": false,
+   "efecto_cliff": "despreciable",
+   "cliff": 0.0005202913631633
+  }
+ ],
+ "h2a": [
+  {
+   "rival": "Transformer",
+   "diferencia": -0.1620551022165082,
+   "p_max_holm": 0.0011998800119988,
+   "rechaza_las_tres": true,
+   "efecto_cliff": "despreciable",
+   "cliff": -0.0879292403746097
+  },
+  {
+   "rival": "KAN",
+   "diferencia": -0.1795968678256536,
+   "p_max_holm": 0.0011998800119988,
+   "rechaza_las_tres": true,
+   "efecto_cliff": "despreciable",
+   "cliff": -0.0915712799167533
+  },
+  {
+   "rival": "TCN",
+   "diferencia": -0.1718474878843197,
+   "p_max_holm": 0.0011998800119988,
+   "rechaza_las_tres": true,
+   "efecto_cliff": "despreciable",
+   "cliff": -0.0952133194588969
+  },
+  {
+   "rival": "STGCN",
+   "diferencia": -0.2068611043447927,
+   "p_max_holm": 0.0011998800119988,
+   "rechaza_las_tres": true,
+   "efecto_cliff": "despreciable",
+   "cliff": -0.1024973985431841
+  },
+  {
+   "rival": "Chronos",
+   "diferencia": -0.899714267050586,
+   "p_max_holm": 0.0011998800119988,
+   "rechaza_las_tres": true,
+   "efecto_cliff": "pequeño",
+   "cliff": -0.2554630593132154
+  },
+  {
+   "rival": "GRU",
+   "diferencia": -0.187550534553385,
+   "p_max_holm": 0.0011998800119988,
+   "rechaza_las_tres": true,
+   "efecto_cliff": "despreciable",
+   "cliff": -0.1035379812695109
+  },
+  {
+   "rival": "Informer",
+   "diferencia": -0.1802171700982975,
+   "p_max_holm": 0.0011998800119988,
+   "rechaza_las_tres": true,
+   "efecto_cliff": "despreciable",
+   "cliff": -0.0952133194588969
+  },
+  {
+   "rival": "DLinear",
+   "diferencia": -0.1959155759480513,
+   "p_max_holm": 0.0011998800119988,
+   "rechaza_las_tres": true,
+   "efecto_cliff": "despreciable",
+   "cliff": -0.0915712799167533
+  },
+  {
+   "rival": "Moirai",
+   "diferencia": -1.6187887961015297,
+   "p_max_holm": 0.0011998800119988,
+   "rechaza_las_tres": true,
+   "efecto_cliff": "grande",
+   "cliff": -0.5312174817898023
+  },
+  {
+   "rival": "PatchTST",
+   "diferencia": -0.1847457149552389,
+   "p_max_holm": 0.0011998800119988,
+   "rechaza_las_tres": true,
+   "efecto_cliff": "despreciable",
+   "cliff": -0.0920915712799167
+  },
+  {
+   "rival": "Ridge",
+   "diferencia": -0.1748729938447124,
+   "p_max_holm": 0.0011998800119988,
+   "rechaza_las_tres": true,
+   "efecto_cliff": "despreciable",
+   "cliff": -0.0905306971904266
+  },
+  {
+   "rival": "Gradient_boosting",
+   "diferencia": -0.2016149843234189,
+   "p_max_holm": 0.0011998800119988,
+   "rechaza_las_tres": true,
+   "efecto_cliff": "despreciable",
+   "cliff": -0.0957336108220603
+  }
+ ],
+ "ablacion": [
+  {
+   "componente": "anclas (K = 1)",
+   "diferencia": 0.0022313018913139,
+   "p_max_holm": 0.2795720427957204,
+   "rechaza_las_tres": false,
+   "metrica": "rmse"
+  },
+  {
+   "componente": "pesos uniformes",
+   "diferencia": -0.0005552023608277,
+   "p_max_holm": 0.2795720427957204,
+   "rechaza_las_tres": false,
+   "metrica": "rmse"
+  },
+  {
+   "componente": "sin antisimetría",
+   "diferencia": 0.0003252196564436,
+   "p_max_holm": 0.2795720427957204,
+   "rechaza_las_tres": false,
+   "metrica": "rmse"
+  },
+  {
+   "componente": "pérdida por ancla (λ = 0.5)",
+   "diferencia": 0.0017877793631063,
+   "p_max_holm": 0.1783821617838216,
+   "rechaza_las_tres": false,
+   "metrica": "rmse"
+  },
+  {
+   "componente": "normalización solo std24",
+   "diferencia": -0.1860624238236767,
+   "p_max_holm": 0.0004999500049995,
+   "rechaza_las_tres": true,
+   "metrica": "winkler"
+  }
+ ],
+ "mcs": {
+  "nivel": 0.9,
+  "reps": 2000,
+  "bloque": 168,
+  "incluidos": [
+   "DLinear",
+   "GRU",
+   "Gradient_boosting",
+   "Informer",
+   "KAN",
+   "PADRE",
+   "PatchTST",
+   "Ridge",
+   "TCN",
+   "Transformer"
+  ],
+  "excluidos": [
+   "Chronos",
+   "Moirai",
+   "STGCN"
+  ],
+  "pvalores": {
+   "Moirai": 0.0,
+   "Chronos": 0.0,
+   "STGCN": 0.0195,
+   "Gradient_boosting": 0.222,
+   "DLinear": 0.222,
+   "Informer": 0.5245,
+   "KAN": 0.5245,
+   "PatchTST": 0.5245,
+   "PADRE": 0.5245,
+   "GRU": 0.5245,
+   "Ridge": 0.5245,
+   "TCN": 0.5245,
+   "Transformer": 1.0
+  }
+ },
+ "h2b": {
+  "n_pares": 40,
+  "delta": 0.02,
+  "diferencia_media": 0.00323396173511111,
+  "p": 7.632697726833715e-22,
+  "equivalentes": true,
+  "ic90": [
+   0.001768983787345442,
+   0.004698939682876779
+  ]
+ },
+ "sensibilidad_mae": [
+  {
+   "rival": "Transformer",
+   "mae_padre": 0.5038135543467422,
+   "mae_rival": 0.5016080651472108,
+   "diferencia": 0.0022054891995313,
+   "wilcoxon_p": 0.0082987030442857,
+   "n_estaciones": 62,
+   "wilcoxon_p_holm": 0.05809092131,
+   "padre_mejor_signif": false,
+   "padre_peor_signif": false,
+   "supera_delta": false
+  },
+  {
+   "rival": "KAN",
+   "mae_padre": 0.5038135543467422,
+   "mae_rival": 0.506536014731316,
+   "diferencia": -0.0027224603845737,
+   "wilcoxon_p": 0.0088282144825186,
+   "n_estaciones": 62,
+   "wilcoxon_p_holm": 0.05809092131,
+   "padre_mejor_signif": false,
+   "padre_peor_signif": false,
+   "supera_delta": false
+  },
+  {
+   "rival": "TCN",
+   "mae_padre": 0.5038135543467422,
+   "mae_rival": 0.5030995752928531,
+   "diferencia": 0.0007139790538891,
+   "wilcoxon_p": 0.3789190795129995,
+   "n_estaciones": 62,
+   "wilcoxon_p_holm": 1.0,
+   "padre_mejor_signif": false,
+   "padre_peor_signif": false,
+   "supera_delta": false
+  },
+  {
+   "rival": "STGCN",
+   "mae_padre": 0.5038135543467422,
+   "mae_rival": 0.5100214245379928,
+   "diferencia": -0.0062078701912506,
+   "wilcoxon_p": 0.0015858960495936,
+   "n_estaciones": 62,
+   "wilcoxon_p_holm": 0.0126871683967492,
+   "padre_mejor_signif": true,
+   "padre_peor_signif": false,
+   "supera_delta": false
+  },
+  {
+   "rival": "Chronos",
+   "mae_padre": 0.5038135543467422,
+   "mae_rival": 0.6193680379831247,
+   "diferencia": -0.1155544836363823,
+   "wilcoxon_p": 1.4266893224002908e-11,
+   "n_estaciones": 62,
+   "wilcoxon_p_holm": 1.56935825464032e-10,
+   "padre_mejor_signif": true,
+   "padre_peor_signif": false,
+   "supera_delta": true
+  },
+  {
+   "rival": "GRU",
+   "mae_padre": 0.5038135543467422,
+   "mae_rival": 0.5113391034510322,
+   "diferencia": -0.00752554910429,
+   "wilcoxon_p": 5.858566388536701e-08,
+   "n_estaciones": 62,
+   "wilcoxon_p_holm": 5.858566388536701e-07,
+   "padre_mejor_signif": true,
+   "padre_peor_signif": false,
+   "supera_delta": false
+  },
+  {
+   "rival": "Informer",
+   "mae_padre": 0.5038135543467422,
+   "mae_rival": 0.5067183680462466,
+   "diferencia": -0.0029048136995043,
+   "wilcoxon_p": 0.0003636749560608,
+   "n_estaciones": 62,
+   "wilcoxon_p_holm": 0.0032730746045476,
+   "padre_mejor_signif": true,
+   "padre_peor_signif": false,
+   "supera_delta": false
+  },
+  {
+   "rival": "DLinear",
+   "mae_padre": 0.5038135543467422,
+   "mae_rival": 0.5040236799465685,
+   "diferencia": -0.0002101255998262,
+   "wilcoxon_p": 0.1556827180866831,
+   "n_estaciones": 62,
+   "wilcoxon_p_holm": 0.6227308723467326,
+   "padre_mejor_signif": false,
+   "padre_peor_signif": false,
+   "supera_delta": false
+  },
+  {
+   "rival": "Moirai",
+   "mae_padre": 0.5038135543467422,
+   "mae_rival": 0.748727867316335,
+   "diferencia": -0.2449143129695926,
+   "wilcoxon_p": 7.577765262336002e-12,
+   "n_estaciones": 62,
+   "wilcoxon_p_holm": 9.093318314803202e-11,
+   "padre_mejor_signif": true,
+   "padre_peor_signif": false,
+   "supera_delta": true
+  },
+  {
+   "rival": "PatchTST",
+   "mae_padre": 0.5038135543467422,
+   "mae_rival": 0.5040369280667701,
+   "diferencia": -0.0002233737200279,
+   "wilcoxon_p": 0.0814644173199975,
+   "n_estaciones": 62,
+   "wilcoxon_p_holm": 0.4073220865999879,
+   "padre_mejor_signif": false,
+   "padre_peor_signif": false,
+   "supera_delta": false
+  },
+  {
+   "rival": "Ridge",
+   "mae_padre": 0.5038135543467422,
+   "mae_rival": 0.5029832294790642,
+   "diferencia": 0.0008303248676779,
+   "wilcoxon_p": 0.5442107817792678,
+   "n_estaciones": 62,
+   "wilcoxon_p_holm": 1.0,
+   "padre_mejor_signif": false,
+   "padre_peor_signif": false,
+   "supera_delta": false
+  },
+  {
+   "rival": "Gradient_boosting",
+   "mae_padre": 0.5038135543467422,
+   "mae_rival": 0.504537011431307,
+   "diferencia": -0.0007234570845647,
+   "wilcoxon_p": 0.9190261085680664,
+   "n_estaciones": 62,
+   "wilcoxon_p_holm": 1.0,
+   "padre_mejor_signif": false,
+   "padre_peor_signif": false,
+   "supera_delta": false
+  }
+ ]
+}

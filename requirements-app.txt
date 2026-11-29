@@ -1,0 +1,10 @@
+# Dependencias de inferencia del dashboard (Render). Sin PyTorch ni el código de entrenamiento.
+# El entorno de entrenamiento está en requirements.txt.
+dash==4.4.1
+dash-bootstrap-components==2.0.4
+plotly==7.1.0
+onnxruntime==1.32.0
+pandas==3.0.6
+numpy==2.4.6
+pyarrow==26.0.0
+gunicorn==23.0.0

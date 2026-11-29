@@ -23,6 +23,22 @@ adicionales), `src/ajuste_padre.py`, `src/confirmatorias_padre.py V6 V3 V4 V5 V1
 luego `src/estadistica_e3.py`, `src/adicionales_e3.py`, `src/adecuacion_padre.py`, `src/evaluacion_ampliada.py`,
 `src/interpretabilidad_padre.py`, `src/tabla_maestra.py` y `src/tablas_e3.py`, y construir el libro.
 
+### Dashboard y notebooks ejecutables
+
+| Qué | Dónde |
+|---|---|
+| Dashboard en Dash (Contexto, EDA, Modelos, Modelo original) | `app.py`, `pages/`, `dashboard/`, `assets/`; datos livianos en `app_data/` (generados con `src/datos_dashboard.py`) |
+| Despliegue en Render | `render.yaml` (Blueprint) y `requirements-app.txt` (solo inferencia, sin PyTorch) |
+| Prueba de humo del despliegue | `python src/prueba_humo.py <URL>` → `resultados/e3/prueba_humo.json` |
+| Notebook ejecutable del E2 | `notebooks/E2_ejecutable.ipynb` |
+| Notebook ejecutable del E3 | `notebooks/E3_ejecutable.ipynb` |
+| Notebook ejecutable del dashboard | `notebooks/E3_dashboard.ipynb` |
+
+**Correr el dashboard localmente:** `pip install -r requirements-app.txt` y `python app.py` (http://127.0.0.1:8050).
+En Render: `gunicorn app:server` (ver `render.yaml`). Los notebooks se ejecutan desde la raíz del repositorio con
+`pip install -r requirements-app.txt scipy matplotlib requests nbconvert ipykernel` y
+`jupyter nbconvert --to notebook --execute notebooks/<notebook>.ipynb`.
+
 Licencia del código: MIT (`LICENSE`); del libro: CC BY 4.0. Cómo citar: `CITATION.cff`. Versión del Entregable 3 archivada en Zenodo: [doi:10.5281/zenodo.24662925](https://doi.org/10.5281/zenodo.24662925).
 
 ## Reproducir

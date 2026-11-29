@@ -1,0 +1,11 @@
+services:
+  - type: web                      # aplicación web
+    name: viento-dl                # nombre del servicio en Render
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-app.txt          # solo dependencias de inferencia
+    startCommand: gunicorn app:server --workers 1 --threads 2 --timeout 120   # un proceso para limitar la memoria
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
