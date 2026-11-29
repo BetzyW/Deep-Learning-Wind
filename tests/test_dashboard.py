@@ -1,5 +1,6 @@
 """Pruebas del dashboard: consistencia con el informe, inferencia ONNX y que cada página y callback respondan.
 Se omiten solas si faltan las dependencias del dashboard (requirements-app.txt)."""
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -7,6 +8,7 @@ import pandas as pd
 import pytest
 
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ))          # app.py, pages/ y dashboard/ están en la raíz del repositorio
 pytest.importorskip("onnxruntime")
 
 
