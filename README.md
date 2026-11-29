@@ -28,7 +28,7 @@ luego `src/estadistica_e3.py`, `src/adicionales_e3.py`, `src/adecuacion_padre.py
 | Qué | Dónde |
 |---|---|
 | Dashboard en Dash (Contexto, EDA, Modelos, Modelo original) | `app.py`, `pages/`, `dashboard/`, `assets/`; datos livianos en `app_data/` (generados con `src/datos_dashboard.py`) |
-| Despliegue en Render | `render.yaml` (Blueprint) y `requirements-app.txt` (solo inferencia, sin PyTorch) |
+| Despliegue en Render | https://viento-dl.onrender.com · `render.yaml` (Blueprint) y `requirements-app.txt` (solo inferencia, sin PyTorch) |
 | Prueba de humo del despliegue | `python src/prueba_humo.py <URL>` → `resultados/e3/prueba_humo.json` |
 | Notebook ejecutable del E2 | `notebooks/E2_ejecutable.ipynb` |
 | Notebook ejecutable del E3 | `notebooks/E3_ejecutable.ipynb` |
