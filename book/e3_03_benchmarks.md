@@ -58,5 +58,6 @@ desempeño se mide solo en la prueba.
 
 Los parámetros, los FLOPs y la latencia por ventana en CPU están en la tabla de arriba y, con lote de 1 024 ventanas,
 en la tabla de equidad del capítulo de validación. Reportamos la mediana de 50 repeticiones con lote 1 y de 10 con
-lote 1 024; no medimos el percentil 95 ni la memoria pico en CPU. PADRE-TCN cuesta lo mismo que la TCN de la que parte,
+lote 1 024; no medimos el percentil 95 ni la memoria pico en CPU. La memoria pico en GPU está en el capítulo de
+evaluación ampliada. PADRE-TCN cuesta lo mismo que la TCN de la que parte,
 menos que el Transformer y mucho menos que STGCN e Informer.

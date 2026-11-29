@@ -148,6 +148,25 @@ los mejores modelos junto con otros 9, y solo excluye a Chronos, Moirai y STGCN.
 `0.003` m/s): es evidencia de que, frente a los modelos entrenados de la familia, las diferencias reales son menores
 que δ. La equivalencia con la TCN se prueba formalmente en H2b.
 
+### Sensibilidad de la conclusión de H1
+
+Revisamos si la conclusión cambia al cambiar la prueba, la métrica o las semillas:
+
+* **Prueba alternativa.** El t pareado sobre las semillas (con y sin Nadeau–Bengio) y el bootstrap por bloques de una
+  semana llevan a la misma decisión que las tres pruebas del protocolo (tabla de pruebas, arriba).
+* **Subconjunto de semillas.** Con las 6 semillas declaradas en el E2 en lugar de las 10, el orden de los cuatro
+  primeros modelos no cambia (capítulo de correcciones).
+* **Métrica secundaria (MAE).** Repetimos H1 con el MAE por estación (Wilcoxon pareado sobre las 62 estaciones, Holm
+  sobre los 12 contrastes; `src/calibracion_e3.py`, análisis posterior a la confirmación):
+
+```{include} tablas/e3_sensibilidad_mae.md
+```
+
+Con el MAE, PADRE-TCN es significativamente mejor que Chronos, Moirai, GRU, STGCN e Informer, y no se distingue de
+los otros siete; ninguna diferencia frente a un modelo entrenado desde cero llega a δ (la mayor es `0.0075` m/s frente
+a la GRU). El Transformer ya no es significativamente mejor (p ajustado `0.058`). **La conclusión de H1 no cambia:**
+PADRE-TCN no supera a la familia por un margen relevante con ninguna de las dos métricas.
+
 ## Resultados de H2: el hallazgo alternativo
 
 ### H2a: intervalos al 90 %

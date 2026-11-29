@@ -167,6 +167,30 @@ de puntuación propia para intervalos {cite}`gneiting2007`, con cobertura `0.898
   trimestre; la cobertura condicional con viento fuerte muestra que la garantía es marginal, no condicional.
 * No calculamos el CRPS de PADRE-TCN: el modelo da un intervalo, no una distribución completa.
 
+**Calibración antes y después de la recalibración** (`src/calibracion_e3.py`, análisis posterior a la confirmación). Para
+cada ventana construimos una distribución predictiva de dos maneras. *Antes* de recalibrar, una normal centrada en el
+pronóstico con el normalizador del intervalo usado tal cual como desviación (PADRE-TCN: `√(disp² + std24²)`; rivales:
+`std24`). *Después*, la recalibración conformal del protocolo, con la distribución empírica de los residuos
+normalizados de los otros tres trimestres. Medimos, sobre las 215 286 ventanas de prueba y en promedio de las 10
+semillas: el ECE de regresión {cite}`kuleshov2018` (la diferencia media entre la frecuencia observada y la nominal en los
+niveles 5 %, 10 %, …, 95 %), la cobertura del intervalo al 90 %, el Brier del evento «viento ≥ 6 m/s» y la pendiente y
+el intercepto de calibración de ese evento (regresión logística de la ocurrencia sobre el logit de la probabilidad;
+calibración perfecta: intercepto 0 y pendiente 1).
+
+```{include} tablas/e3_calibracion.md
+```
+
+* **Antes de recalibrar, ningún modelo está calibrado.** Los rivales cubren de más (`0.925`–`0.928` al 90 %, ECE
+  `0.045`–`0.049`) y PADRE-TCN todavía más (`0.972`, ECE `0.084`): su normalizador, que suma la dispersión entre
+  anclas, sobrestima la incertidumbre si se usa sin escalar. Chronos y Moirai cubren de menos.
+* **La recalibración conformal corrige la calibración marginal de todos:** el ECE baja a `0.001`–`0.006` y la cobertura
+  queda en `0.896`–`0.901`. PADRE-TCN queda entre los mejor calibrados (ECE `0.0013`).
+* **El evento de viento fuerte sigue mal calibrado en todos.** La pendiente después de recalibrar es `1.09`–`1.15` en los
+  modelos entrenados desde cero (`1.10` en PADRE-TCN) y el intercepto, positivo: las probabilidades de viento fuerte
+  son algo extremas y bajas a la vez. El Brier casi no cambia con la recalibración (`0.0105` en PADRE-TCN, el menor de
+  la familia junto con PatchTST); la recalibración ajusta la escala del intervalo, no la cola. Es coherente con la
+  cobertura de `0.74` con viento fuerte y con la subestimación compartida.
+
 ## Eficiencia y frontera de Pareto
 
 El costo de cada modelo (parámetros, FLOPs y latencia en la misma CPU) está en la tabla de equidad del capítulo de
@@ -181,6 +205,14 @@ es a la vez más barato y mejor.
 
 Chronos y Moirai se excluyen de la frontera porque solo se mide su cabezal; su modelo base congelado cuesta órdenes de
 magnitud más.
+
+**Memoria, tiempo de entrenamiento y energía.** La memoria pico de la GPU en inferencia con lote de 1 024 ventanas
+(`src/costo_inferencia.py --gpu --e3`, RTX 4060 Ti, pesos aleatorios) es de `233` MB para PADRE-TCN, igual que la
+TCN (`233`), frente a `305` del Transformer, `819` de la GRU, `1 894` de la LSTM, `3 611` del Informer y `3 778` de
+STGCN; los modelos lineales y los cabezales de los preentrenados están por debajo de `15` MB
+(`resultados/e3/costo_cuda.csv`). El tiempo de entrenamiento por corrida está en la tabla maestra (PADRE-TCN: `139`–`200` s
+de media por origen, frente a `150`–`233` s de la TCN), y el consumo energético estimado, en el capítulo de
+reproducibilidad.
 
 ## Análisis de errores
 
@@ -206,6 +238,22 @@ régimen que ninguna variable de entrada anticipa. Es la misma evidencia del tec
 errores: con estas entradas, los modelos extraen la misma información y comparten los mismos puntos ciegos. La
 persistencia comparte menos (correlación `0.81`), porque falla de otra manera.
 
-**Lo que no se estudió.** La curva de aprendizaje al variar el tamaño de la muestra (10 %, 25 %, 50 % y 100 %) no se
-corrió para PADRE-TCN; la sensibilidad a la muestra de los benchmarks está en el E2. El tiempo y los FLOPs al variar el
-tamaño de la entrada están en el capítulo de diseño.
+## Reducción del tamaño de muestra
+
+Reentrenamos PADRE-TCN (diseño V6, hiperparámetros congelados) y la TCN del E2 (el benchmark del que parte, de tamaño
+comparable) en el último origen de prueba (2025-10-01) con el 10 %, el 25 % y el 50 % de las ventanas de ajuste
+(submuestra aleatoria fija), semillas 1000–1002; el 100 % sale de las corridas confirmatorias y finales con las mismas
+semillas (`src/curva_muestra_e3.py`, `resultados/e3/curva_muestra.csv`; análisis posterior a la confirmación).
+
+```{include} tablas/e3_curva_muestra.md
+```
+
+*RMSE de prueba de ese trimestre (media ± DE de 3 semillas); no es comparable con el promedio de los cuatro trimestres
+de 2025 de otras tablas.*
+
+**Los dos modelos son robustos a la reducción de la muestra.** Con solo el 10 % de las ventanas (54 271), el RMSE
+sube `0.0035` m/s en PADRE-TCN y `0.0043` en la TCN, menos de un cuarto de δ. PADRE-TCN pierde un poco menos con el
+10 % y un poco más con el 25 % y el 50 %; las diferencias entre los dos modelos son de milésimas, del orden de la
+variación entre semillas. Es coherente con el techo de desempeño: con estas entradas, unas decenas de miles de ventanas
+ya bastan para aprender lo que la historia de la estación permite predecir. El tiempo y los FLOPs al variar el tamaño
+de la entrada están en el capítulo de diseño.

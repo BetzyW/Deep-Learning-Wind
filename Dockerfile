@@ -1,7 +1,9 @@
 # Entorno reproducible del proyecto (CPU). Construir y correr:
 #   docker build -t viento-dl .
 #   docker run --rm viento-dl                       # pruebas unitarias y construcción del libro
-#   docker run --rm -v "$PWD/datos:/proyecto/datos" -v "$PWD/resultados:/proyecto/resultados" viento-dl #       python src/estadistica_e3.py                 # análisis completo, con los datos y las predicciones montados
+#   Con los datos y las predicciones montados como volúmenes (análisis completo y reproducción independiente):
+#   docker run --rm -v "$PWD/datos:/proyecto/datos" -v "$PWD/resultados:/proyecto/resultados" viento-dl \
+#       python src/reproducir_e3.py --tabla
 # Los entrenamientos se hicieron con GPU (CUDA 12.6). Se versionan las métricas por corrida (CSV) y las tablas; los datos
 # y las predicciones por ventana (.npz) no se versionan por tamaño y licencia: ver README.md y
 # experiments/conjuntos_adicionales.md.

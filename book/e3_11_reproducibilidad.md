@@ -76,7 +76,7 @@ que el consumo real es menor. Es una cota superior, sin contar la CPU ni la bús
 | Consumo energético | Cota superior de unos 11 kWh |
 | Modelo exportado | `artifacts/padre_v6.onnx`, `metadata.json` e `ida_y_vuelta.json` |
 | Identificador persistente (DOI) | Pendiente: requiere enlazar el repositorio con Zenodo y publicar una versión |
-| Reproducción independiente | Pendiente: Yuryen Rollo corre el libro desde cero en el contenedor y regenera la tabla principal; se reportará la discrepancia máxima |
+| Reproducción independiente | Herramienta: `src/reproducir_e3.py` (`--tabla` recalcula las métricas de las 40 corridas de PADRE-TCN y de la familia desde las predicciones; `--reentrenar` reentrena PADRE-TCN desde cero y compara las predicciones). Pendiente: la corrida de Yuryen Rollo en el contenedor, con la discrepancia máxima |
 
 ## Referencias
 

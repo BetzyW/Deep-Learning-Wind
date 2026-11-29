@@ -1,0 +1,226 @@
+{
+ "calibracion": {
+  "Chronos|antes": {
+   "ece": 0.0258,
+   "cobertura90": 0.8884,
+   "brier": 0.0147,
+   "bss": 0.2253,
+   "intercepto": 0.6603,
+   "pendiente": 0.8145
+  },
+  "Chronos|después": {
+   "ece": 0.0041,
+   "cobertura90": 0.9012,
+   "brier": 0.0148,
+   "bss": 0.2213,
+   "intercepto": 1.2129,
+   "pendiente": 1.2276
+  },
+  "DLinear|antes": {
+   "ece": 0.0487,
+   "cobertura90": 0.9274,
+   "brier": 0.0106,
+   "bss": 0.444,
+   "intercepto": -0.177,
+   "pendiente": 0.9465
+  },
+  "DLinear|después": {
+   "ece": 0.0012,
+   "cobertura90": 0.901,
+   "brier": 0.0106,
+   "bss": 0.4407,
+   "intercepto": 0.1532,
+   "pendiente": 1.1104
+  },
+  "GRU|antes": {
+   "ece": 0.0451,
+   "cobertura90": 0.9265,
+   "brier": 0.0107,
+   "bss": 0.4345,
+   "intercepto": -0.1333,
+   "pendiente": 0.9501
+  },
+  "GRU|después": {
+   "ece": 0.002,
+   "cobertura90": 0.9004,
+   "brier": 0.0108,
+   "bss": 0.4321,
+   "intercepto": 0.1807,
+   "pendiente": 1.123
+  },
+  "Gradient_boosting|antes": {
+   "ece": 0.0492,
+   "cobertura90": 0.927,
+   "brier": 0.0109,
+   "bss": 0.4282,
+   "intercepto": -0.1839,
+   "pendiente": 0.9222
+  },
+  "Gradient_boosting|después": {
+   "ece": 0.0007,
+   "cobertura90": 0.901,
+   "brier": 0.0109,
+   "bss": 0.4264,
+   "intercepto": 0.1397,
+   "pendiente": 1.0924
+  },
+  "Informer|antes": {
+   "ece": 0.0489,
+   "cobertura90": 0.927,
+   "brier": 0.0107,
+   "bss": 0.4366,
+   "intercepto": -0.2527,
+   "pendiente": 0.9457
+  },
+  "Informer|después": {
+   "ece": 0.0022,
+   "cobertura90": 0.9001,
+   "brier": 0.0106,
+   "bss": 0.44,
+   "intercepto": 0.0338,
+   "pendiente": 1.0853
+  },
+  "KAN|antes": {
+   "ece": 0.0472,
+   "cobertura90": 0.9277,
+   "brier": 0.0107,
+   "bss": 0.4386,
+   "intercepto": -0.0987,
+   "pendiente": 0.9424
+  },
+  "KAN|después": {
+   "ece": 0.0019,
+   "cobertura90": 0.9007,
+   "brier": 0.0108,
+   "bss": 0.433,
+   "intercepto": 0.2481,
+   "pendiente": 1.1212
+  },
+  "Moirai|antes": {
+   "ece": 0.0484,
+   "cobertura90": 0.8047,
+   "brier": 0.0165,
+   "bss": 0.1306,
+   "intercepto": 0.9173,
+   "pendiente": 0.771
+  },
+  "Moirai|después": {
+   "ece": 0.0055,
+   "cobertura90": 0.8958,
+   "brier": 0.0161,
+   "bss": 0.1494,
+   "intercepto": 1.4223,
+   "pendiente": 1.2206
+  },
+  "PADRE|antes": {
+   "ece": 0.0841,
+   "cobertura90": 0.9724,
+   "brier": 0.0108,
+   "bss": 0.4304,
+   "intercepto": -0.0627,
+   "pendiente": 1.341
+  },
+  "PADRE|después": {
+   "ece": 0.0013,
+   "cobertura90": 0.9011,
+   "brier": 0.0105,
+   "bss": 0.4453,
+   "intercepto": 0.2233,
+   "pendiente": 1.0967
+  },
+  "PatchTST|antes": {
+   "ece": 0.0492,
+   "cobertura90": 0.9275,
+   "brier": 0.0105,
+   "bss": 0.4487,
+   "intercepto": -0.1697,
+   "pendiente": 0.954
+  },
+  "PatchTST|después": {
+   "ece": 0.0008,
+   "cobertura90": 0.901,
+   "brier": 0.0105,
+   "bss": 0.4472,
+   "intercepto": 0.1725,
+   "pendiente": 1.1193
+  },
+  "Ridge|antes": {
+   "ece": 0.0493,
+   "cobertura90": 0.928,
+   "brier": 0.0105,
+   "bss": 0.4484,
+   "intercepto": -0.1035,
+   "pendiente": 0.981
+  },
+  "Ridge|después": {
+   "ece": 0.0009,
+   "cobertura90": 0.9009,
+   "brier": 0.0106,
+   "bss": 0.4433,
+   "intercepto": 0.2791,
+   "pendiente": 1.1523
+  },
+  "STGCN|antes": {
+   "ece": 0.0457,
+   "cobertura90": 0.9253,
+   "brier": 0.0107,
+   "bss": 0.4349,
+   "intercepto": -0.1424,
+   "pendiente": 0.941
+  },
+  "STGCN|después": {
+   "ece": 0.0018,
+   "cobertura90": 0.9004,
+   "brier": 0.0108,
+   "bss": 0.433,
+   "intercepto": 0.1682,
+   "pendiente": 1.1161
+  },
+  "TCN|antes": {
+   "ece": 0.0474,
+   "cobertura90": 0.9277,
+   "brier": 0.0106,
+   "bss": 0.443,
+   "intercepto": -0.1322,
+   "pendiente": 0.9544
+  },
+  "TCN|después": {
+   "ece": 0.0014,
+   "cobertura90": 0.9005,
+   "brier": 0.0106,
+   "bss": 0.4398,
+   "intercepto": 0.1753,
+   "pendiente": 1.114
+  },
+  "Transformer|antes": {
+   "ece": 0.0482,
+   "cobertura90": 0.9284,
+   "brier": 0.0106,
+   "bss": 0.4424,
+   "intercepto": -0.1655,
+   "pendiente": 0.9741
+  },
+  "Transformer|después": {
+   "ece": 0.0014,
+   "cobertura90": 0.9008,
+   "brier": 0.0106,
+   "bss": 0.4434,
+   "intercepto": 0.1384,
+   "pendiente": 1.1227
+  }
+ },
+ "sensibilidad_mae": {
+  "mejor_signif": [
+   "STGCN",
+   "Chronos",
+   "GRU",
+   "Informer",
+   "Moirai"
+  ],
+  "peor_signif": [],
+  "supera_delta": [
+   "Chronos",
+   "Moirai"
+  ]
+ }
+}
