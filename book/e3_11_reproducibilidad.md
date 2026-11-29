@@ -75,7 +75,7 @@ que el consumo real es menor. Es una cota superior, sin contar la CPU ni la bús
 | Tiempo de cómputo | Tabla de arriba (67.4 h de GPU en las corridas finales) |
 | Consumo energético | Cota superior de unos 11 kWh |
 | Modelo exportado | `artifacts/padre_v6.onnx`, `metadata.json` e `ida_y_vuelta.json` |
-| Identificador persistente (DOI) | Pendiente: requiere enlazar el repositorio con Zenodo y publicar una versión |
+| Identificador persistente (DOI) | [10.5281/zenodo.24662925](https://doi.org/10.5281/zenodo.24662925): el repositorio archivado en Zenodo, versión `v3.0-e3` (29-nov-2026) |
 | Reproducción independiente | La realizan los evaluadores del curso, dentro del contenedor. Herramienta: `src/reproducir_e3.py` (`--tabla` recalcula las métricas de las 40 corridas de PADRE-TCN y de la familia desde las predicciones y reporta la discrepancia máxima; `--reentrenar` reentrena PADRE-TCN desde cero y compara las predicciones). Pasos en el `Dockerfile`: `docker build -t viento-dl .`, `docker run --rm viento-dl` y, con `datos/` y `resultados/` montados, `python src/reproducir_e3.py --tabla`. En la prueba del autor la discrepancia máxima del RMSE fue de `5e-8` m/s |
 
 ## Referencias

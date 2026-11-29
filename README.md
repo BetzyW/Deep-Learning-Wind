@@ -23,7 +23,7 @@ adicionales), `src/ajuste_padre.py`, `src/confirmatorias_padre.py V6 V3 V4 V5 V1
 luego `src/estadistica_e3.py`, `src/adicionales_e3.py`, `src/adecuacion_padre.py`, `src/evaluacion_ampliada.py`,
 `src/interpretabilidad_padre.py`, `src/tabla_maestra.py` y `src/tablas_e3.py`, y construir el libro.
 
-Licencia del código: MIT (`LICENSE`); del libro: CC BY 4.0. Cómo citar: `CITATION.cff`.
+Licencia del código: MIT (`LICENSE`); del libro: CC BY 4.0. Cómo citar: `CITATION.cff`. Versión del Entregable 3 archivada en Zenodo: [doi:10.5281/zenodo.24662925](https://doi.org/10.5281/zenodo.24662925).
 
 ## Reproducir
 

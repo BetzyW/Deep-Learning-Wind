@@ -4,9 +4,14 @@ title: "Pronóstico de viento a 24 h con Deep Learning: PADRE-TCN, regresión po
 authors:
   - family-names: Ruiz
     given-names: Betzaida
-version: "e3"
-date-released: "2026-11-28"
+version: "v3.0-e3"
+date-released: "2026-11-29"
 license: MIT
+doi: "10.5281/zenodo.24662925"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24662925"
+    description: "Versión del Entregable 3 archivada en Zenodo"
 repository-code: "https://github.com/BetzyW/Deep-Learning-Wind"
 keywords:
   - wind speed forecasting
