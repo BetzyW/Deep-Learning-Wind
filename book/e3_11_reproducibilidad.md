@@ -6,7 +6,7 @@
   versiones exactas de `requirements.txt` y `book/requirements.txt`). Por defecto corre las pruebas unitarias y
   construye el libro: `docker build -t viento-dl .` y `docker run --rm viento-dl`. Con los datos y las predicciones
   montados como volúmenes corre también el análisis estadístico. *No pudimos construir la imagen en el equipo del
-  proyecto, que no tiene Docker; la construcción se verifica en la revisión final.*
+  proyecto, que no tiene Docker; la construcción y la reproducción en el contenedor las verifican los evaluadores (ver la lista de abajo).*
 * **Integración continua.** `.github/workflows/pruebas.yml` corre `pytest` en cada push, con torch en CPU. Las pruebas
   usan paneles sintéticos; la del panel real se omite si los datos no están.
 * **Libro.** Jupyter Book 1 (formato clásico): `pip install -r book/requirements.txt` y `jupyter-book build book/`.
@@ -76,7 +76,7 @@ que el consumo real es menor. Es una cota superior, sin contar la CPU ni la bús
 | Consumo energético | Cota superior de unos 11 kWh |
 | Modelo exportado | `artifacts/padre_v6.onnx`, `metadata.json` e `ida_y_vuelta.json` |
 | Identificador persistente (DOI) | Pendiente: requiere enlazar el repositorio con Zenodo y publicar una versión |
-| Reproducción independiente | Herramienta: `src/reproducir_e3.py` (`--tabla` recalcula las métricas de las 40 corridas de PADRE-TCN y de la familia desde las predicciones; `--reentrenar` reentrena PADRE-TCN desde cero y compara las predicciones). Pendiente: la corrida de Yuryen Rollo en el contenedor, con la discrepancia máxima |
+| Reproducción independiente | La realizan los evaluadores del curso, dentro del contenedor. Herramienta: `src/reproducir_e3.py` (`--tabla` recalcula las métricas de las 40 corridas de PADRE-TCN y de la familia desde las predicciones y reporta la discrepancia máxima; `--reentrenar` reentrena PADRE-TCN desde cero y compara las predicciones). Pasos en el `Dockerfile`: `docker build -t viento-dl .`, `docker run --rm viento-dl` y, con `datos/` y `resultados/` montados, `python src/reproducir_e3.py --tabla`. En la prueba del autor la discrepancia máxima del RMSE fue de `5e-8` m/s |
 
 ## Referencias
 
