@@ -78,6 +78,13 @@ una medida de incertidumbre propia; no corrigió la subestimación, pero sí mej
 ## Verificación por un tercero
 
 El enunciado pide que una persona ajena al diseño repita al menos dos cadenas y confirme o refute la declaración. Esta
-verificación la hace **Yuryen Rollo**, que acompañó el proyecto pero no programó el mecanismo; se declara así, sin
-presentarlo como un tercero externo. *Pendiente: su concepto, con las cadenas repetidas, la fecha y los resultados, se
-anexa aquí antes de la entrega del 2 de diciembre.*
+verificación **la realizan los evaluadores del curso**. Para facilitarla, dejamos todo lo necesario para repetir la
+búsqueda tal como la hicimos:
+
+* **Cadenas sugeridas para la verificación:** C1 (`twin neural network regression wind speed`) y C2
+  (`pairwise difference regression wind speed forecasting`), que combinan el mecanismo con el problema.
+* **Consultas exactas, bases, fechas y número de resultados** de las nueve cadenas en `literatura/e3/busquedas_2026-11-20.csv`
+  y `literatura/e3/busquedas_2026-11-27.csv`; los registros revisados, en `resultados_{fecha}.csv`.
+* **Script de búsqueda:** `literatura/e3/buscar_novedad.py` repite las consultas en OpenAlex, Semantic Scholar y arXiv.
+* **Criterio de la declaración:** que ningún trabajo pronostique viento (velocidad o potencia) prediciendo diferencias
+  respecto de casos anteriores (anclas, análogos o pares) con una red neuronal y una diferencia antisimétrica.

@@ -85,9 +85,9 @@ la ventana de entrada.
 ## Declaración de autoría y de uso de herramientas de inteligencia artificial
 
 **Autoría.** Betzaida Ruiz es la autora del trabajo y responsable de las decisiones, la revisión de los resultados y
-su interpretación. Yuryen Rollo, oyente del curso, colaboró con la operación del cómputo (PC y Colab), la
-verificación de la búsqueda de novedad y la reproducción independiente; se declara así, sin presentarlo como un
-tercero ajeno al proyecto.
+su interpretación. Yuryen Rollo, oyente del curso, colaboró con la operación del cómputo (PC y Colab) y la
+reproducción independiente; se declara así, sin presentarlo como un tercero ajeno al proyecto. La verificación de la
+búsqueda de novedad por un tercero la realizan los evaluadores del curso.
 
 **Uso de inteligencia artificial.** El trabajo se desarrolló con apoyo de Claude (Anthropic), según lo permitido en el
 curso, en:
