@@ -1,0 +1,22 @@
+[
+ {
+  "modelo": "Chronos",
+  "origen": "2000-08-02",
+  "ventanas": 7364,
+  "rmse": 431.687744140625,
+  "cobertura_80": 0.43495382944052147,
+  "segundos": 74.6,
+  "seg_por_1000": 10.13,
+  "gpu": "NVIDIA GeForce RTX 4060 Ti"
+ },
+ {
+  "modelo": "Chronos",
+  "origen": "2000-08-17",
+  "ventanas": 7560,
+  "rmse": 466.170654296875,
+  "cobertura_80": 0.5305555555555556,
+  "segundos": 76.4,
+  "seg_por_1000": 10.11,
+  "gpu": "NVIDIA GeForce RTX 4060 Ti"
+ }
+]

@@ -1,0 +1,16 @@
+== etth1
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Loading weights:   0%|          | 0/131 [00:00<?, ?it/s]Loading weights:  81%|████████  | 106/131 [00:00<00:00, 1057.38it/s]Loading weights: 100%|██████████| 131/131 [00:00<00:00, 1079.01it/s]
+{"modelo": "Chronos", "origen": "2018-01-01", "ventanas": 720, "rmse": 2.2103302478790283, "cobertura_80": 0.5583333333333333, "segundos": 7.7, "seg_por_1000": 10.67, "gpu": "NVIDIA GeForce RTX 4060 Ti"}
+{"modelo": "Chronos", "origen": "2018-02-01", "ventanas": 648, "rmse": 1.8937593698501587, "cobertura_80": 0.49382716049382713, "segundos": 6.8, "seg_por_1000": 10.55, "gpu": "NVIDIA GeForce RTX 4060 Ti"}
+== sdwpf
+Loading weights:   0%|          | 0/131 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 107/131 [00:00<00:00, 1062.84it/s]Loading weights: 100%|██████████| 131/131 [00:00<00:00, 1074.09it/s]
+{"modelo": "Chronos", "origen": "2000-08-02", "ventanas": 7364, "rmse": 431.687744140625, "cobertura_80": 0.43495382944052147, "segundos": 74.6, "seg_por_1000": 10.13, "gpu": "NVIDIA GeForce RTX 4060 Ti"}
+{"modelo": "Chronos", "origen": "2000-08-17", "ventanas": 7560, "rmse": 466.170654296875, "cobertura_80": 0.5305555555555556, "segundos": 76.4, "seg_por_1000": 10.11, "gpu": "NVIDIA GeForce RTX 4060 Ti"}
+== noaa_kansas
+Loading weights:   0%|          | 0/131 [00:00<?, ?it/s]Loading weights:  81%|████████  | 106/131 [00:00<00:00, 1040.54it/s]Loading weights: 100%|██████████| 131/131 [00:00<00:00, 1061.74it/s]
+{"modelo": "Chronos", "origen": "2024-07-01", "ventanas": 17713, "rmse": 2.6002423763275146, "cobertura_80": 0.7469655055608875, "segundos": 176.5, "seg_por_1000": 9.97, "gpu": "NVIDIA GeForce RTX 4060 Ti"}
+{"modelo": "Chronos", "origen": "2024-10-01", "ventanas": 15217, "rmse": 3.1981873512268066, "cobertura_80": 0.7198527962147598, "segundos": 152.7, "seg_por_1000": 10.04, "gpu": "NVIDIA GeForce RTX 4060 Ti"}

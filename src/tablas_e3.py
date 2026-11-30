@@ -281,7 +281,7 @@ def adicionales_resumen():
                       f(r["rmse_persistencia"], dec), str(int((t.padre_mejor & t.significativo).sum())),
                       str(int((~t.padre_mejor & t.significativo).sum())),
                       ", ".join(nom(x) for x in r["peor_significativo"]) or "—"])
-    return tabla(["Conjunto", "RMSE de PADRE-TCN", "Puesto entre 11", "Mejor modelo (RMSE)", "Persistencia",
+    return tabla(["Conjunto", "RMSE de PADRE-TCN", "Puesto", "Mejor modelo (RMSE)", "Persistencia",
                   "Rivales que supera (significativo)", "Rivales que lo superan (significativo)", "Cuáles lo superan"],
                  filas)
 

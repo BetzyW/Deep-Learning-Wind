@@ -38,7 +38,7 @@
 
 ## Tabla maestra de experimentos
 
-`resultados/e3/tabla_maestra.csv` (generada con `src/tabla_maestra.py`) tiene **una fila por corrida, 1 452 en total**:
+`resultados/e3/tabla_maestra.csv` (generada con `src/tabla_maestra.py`) tiene **una fila por corrida, 1 464 en total**:
 el modelo original, su ablación, los 13 modelos del benchmark (Top 10 y modelos base del E1) y los baselines, en el
 panel del IDEAM y en los tres conjuntos adicionales. Cada fila trae el conjunto, el modelo, el grupo, el origen, la
 semilla, el número de ventanas, el RMSE, el MAE, los RMSE de parada y de entrenamiento, las épocas, los segundos de
@@ -47,10 +47,10 @@ entrenamiento y los parámetros; en el panel del IDEAM, también los FLOPs y la 
 | Conjunto | Corridas | Horas de entrenamiento con GPU |
 |---|---|---|
 | Panel del IDEAM (benchmarks, PADRE-TCN y ablación) | 744 | `36.7` |
-| ETTh1 | 252 | `1.1` |
-| SDWPF | 232 | `20.4` |
-| NOAA Kansas | 224 | `9.0` |
-| **Total de las corridas finales** | **1 452** | **`67.4`** |
+| ETTh1 | 256 | `1.1` |
+| SDWPF | 236 | `20.4` |
+| NOAA Kansas | 228 | `9.0` |
+| **Total de las corridas finales** | **1 464** | **`67.4`** |
 
 *Los baselines (Ridge, gradient boosting y los triviales) se ajustan en segundos en CPU. Las horas no incluyen la
 búsqueda de arquitectura ni el ajuste de hiperparámetros del E2.*

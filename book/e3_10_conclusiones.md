@@ -16,8 +16,8 @@
 5. **Es el modelo más robusto a la elección de hiperparámetros** (su RMSE varía `0.006` m/s entre las 20
    configuraciones del ajuste) y de los más estables entre semillas, con explicaciones más estables que las del
    Transformer, el 42 % de su atribución concentrada en las horas ancla y sin atajos detectados.
-6. **Fuera del viento horario no destaca.** En los conjuntos adicionales queda 4.º de 11 en ETTh1, 10.º en SDWPF y
-   8.º en NOAA. Entre los cuatro conjuntos, ningún modelo es consistentemente mejor (Friedman, p = `0.73`).
+6. **Fuera del viento horario no destaca.** En los conjuntos adicionales queda 5.º de 13 en ETTh1, 11.º en SDWPF y
+   8.º en NOAA. Entre los cuatro conjuntos, ningún modelo es consistentemente mejor (Friedman, p = `0.44`).
 7. **No corrige la limitación del paper guía.** Con viento fuerte subestima en `−1.21` m/s, igual que la TCN, y ahí la
    persistencia tiene menos error que los tres modelos neuronales analizados.
 
@@ -54,10 +54,10 @@ la ventana de entrada.
   eso reportamos también el Winkler, el sesgo con viento fuerte y la cobertura. El intervalo conformal da una garantía
   marginal: con viento fuerte la cobertura baja a `0.74`.
 * **Validez externa.** El modelo se diseñó para el viento horario del Caribe y no se trasladó bien a la potencia de
-  turbinas. Los conjuntos adicionales se evaluaron con 2 orígenes, sin reajustar ningún modelo, y sin Chronos ni
-  Moirai.
-* **Desviaciones del protocolo.** Una sola posterior al tag (STGCN con 3 semillas en dos conjuntos adicionales) y la
-  falta de Chronos y Moirai en esos conjuntos. Ninguna cambia el veredicto.
+  turbinas. Los conjuntos adicionales se evaluaron con 2 orígenes, sin reajustar ningún modelo, y con Chronos y
+  Moirai en su versión sin entrenar.
+* **Desviaciones del protocolo.** Dos posteriores al tag: STGCN con 3 semillas en dos conjuntos adicionales, y Chronos y
+  Moirai sin entrenar en esos conjuntos, corridos después de ver a los demás. Ninguna cambia el veredicto.
 
 ## Limitaciones y riesgos
 
@@ -79,7 +79,7 @@ la ventana de entrada.
    término de tendencia), sabiendo que se pierde la Proposición 2.
 3. **Romper el techo con información nueva:** reanálisis, pronósticos numéricos del tiempo o estaciones vecinas como
    entradas, que es donde está la información que falta.
-4. **Completar la evaluación:** Chronos y Moirai en los conjuntos adicionales, la curva de aprendizaje con distintos
+4. **Completar la evaluación:** Chronos y Moirai con cabezal en los conjuntos adicionales, la curva de aprendizaje con distintos
    tamaños de muestra y la ablación factorial.
 
 ## Declaración de autoría y de uso de herramientas de inteligencia artificial

@@ -1,15 +1,17 @@
 | Modelo | Rango medio en los 4 conjuntos (1 = mejor) |
 |---|---|
 | Ridge | `2.25` |
-| TCN | `5.25` |
-| GRU | `5.25` |
-| Transformer | `5.50` |
-| Gradient boosting | `6.50` |
-| KAN | `6.50` |
-| PADRE-TCN | `6.75` |
-| STGCN | `7.00` |
-| DLinear | `7.00` |
-| Informer | `7.00` |
-| PatchTST | `7.00` |
+| TCN | `5.75` |
+| GRU | `5.75` |
+| Transformer | `6.25` |
+| Gradient boosting | `7.00` |
+| KAN | `7.00` |
+| PADRE-TCN | `7.25` |
+| DLinear | `7.25` |
+| PatchTST | `7.25` |
+| STGCN | `7.50` |
+| Informer | `7.50` |
+| Moirai | `9.75` |
+| Chronos | `10.50` |
 
-Friedman: χ² = `7.45`; Iman–Davenport: F = `0.69`, p = `0.73`; diferencia crítica de Nemenyi al 95 %: `7.55` rangos.
+Friedman: χ² = `12.33`; Iman–Davenport: F = `1.04`, p = `0.44`; diferencia crítica de Nemenyi al 95 %: `9.12` rangos.

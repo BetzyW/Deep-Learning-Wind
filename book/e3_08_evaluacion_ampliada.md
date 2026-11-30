@@ -28,9 +28,13 @@ configuración elegida en el E2 para cada modelo, sin reajustar ninguno (tampoco
 * **Informer y STGCN con 3 semillas** en SDWPF y NOAA, por su costo en Colab (unos 50 y 43 minutos por corrida). El
   de Informer se decidió el 23-nov, antes del tag; el de STGCN, el 26-nov, después del tag y antes de ver sus
   resultados. Sus medias se reportan con el número de corridas que tienen.
-* **Chronos y Moirai no se evaluaron en estos conjuntos.** Su versión sin entrenar necesita una sesión de Colab con
-  bibliotecas propias y no alcanzó el tiempo. Es una excepción a la regla de evaluar a toda la familia; la condición 4
-  se evalúa con los otros 10 rivales. No cambia el veredicto de R3, que ya falla en el panel principal.
+* **Chronos y Moirai, en su versión sin entrenar (cero disparos).** Su versión con cabezal necesita calcular los
+  embeddings de cada conjunto y no cabía en el presupuesto, así que en estos conjuntos se usan sus pesos oficiales sin
+  ajuste (`src/preentrenados.py`, mismas ventanas que los demás modelos). Se corrieron el 29-nov, después del tag y
+  después de ver los resultados de los otros modelos, pero con la regla de análisis ya fijada; Moirai en Colab (T4) y
+  Chronos en el PC (RTX 4060 Ti, lotes de 32 porque con 256 se quedó sin memoria en la T4). Son deterministas en el
+  sentido del protocolo: una corrida por origen (`src/cero_adicionales.py`). Así la familia de 12 rivales queda
+  completa en los tres conjuntos.
 * **DLinear corregido** para desescalar su salida, como en el artículo original (23-nov, antes del tag).
 
 ### Resultados por conjunto
@@ -39,7 +43,7 @@ configuración elegida en el E2 para cada modelo, sin reajustar ninguno (tampoco
 ```
 
 *RMSE medio de los 2 orígenes de prueba, en las unidades de cada conjunto. Los contrastes usan t pareado y Wilcoxon
-sobre las corridas pareadas por origen y semilla, con Holm sobre los 10 rivales de cada conjunto; un contraste es
+sobre las corridas pareadas por origen y semilla, con Holm sobre los 12 rivales de cada conjunto; un contraste es
 significativo si los dos p ajustados son menores que 0.05.*
 
 ```{include} tablas/e3_adicionales_contrastes.md
@@ -47,30 +51,33 @@ significativo si los dos p ajustados son menores que 0.05.*
 
 **Lectura.**
 
-* **ETTh1: PADRE-TCN queda 4.º de 11.** Supera con significancia a 5 rivales (la TCN, KAN, STGCN, Informer y gradient
+* **ETTh1: PADRE-TCN queda 5.º de 13.** Supera con significancia a 5 rivales (la TCN, KAN, STGCN, Informer y gradient
   boosting), por un 17 % a un 39 %; frente al Transformer es 19 % mejor, pero solo una de las dos pruebas rechaza. La razón es que la serie no es estacionaria (su nivel cae de `15.9` en el entrenamiento a `2.3`
   en la prueba) y PADRE-TCN se ancla a los valores recientes de la ventana: su error es igual al de la persistencia
   (`2.063` frente a `2.062`). Los modelos que predicen el valor absoluto arrastran el nivel del entrenamiento. Solo
-  Ridge, que trabaja sobre rezagos, lo supera.
-* **SDWPF: PADRE-TCN queda 10.º de 11.** En potencia de turbinas, GRU, Informer, KAN y Ridge son entre un 7 % y un 14 %
-  mejores, con significancia. La potencia está acotada por la curva de la turbina, y la corrección aditiva sobre los días
+  Ridge, que trabaja sobre rezagos, lo supera con significancia. Chronos (4.º) y Moirai (6.º) sin entrenar quedan
+  a menos de 1.5 % de PADRE-TCN, sin diferencia significativa: también predicen a partir de la ventana reciente.
+* **SDWPF: PADRE-TCN queda 11.º de 13.** En potencia de turbinas, GRU, Informer, KAN y Ridge son entre un 7 % y un 14 %
+  mejores, con significancia; PADRE-TCN solo supera con significancia a PatchTST y a Chronos sin entrenar (el último). La potencia está acotada por la curva de la turbina, y la corrección aditiva sobre los días
   anteriores es un mal supuesto cuando la turbina está saturada o detenida.
-* **NOAA Kansas: PADRE-TCN queda 8.º de 11.** Es el caso más parecido al panel principal (viento horario) y el
+* **NOAA Kansas: PADRE-TCN queda 8.º de 13.** Es el caso más parecido al panel principal (viento horario) y el
   resultado también se parece: todos los modelos quedan a menos de 5 % entre sí, y la TCN, GRU, Ridge y gradient
-  boosting son entre un 1 % y un 2.4 % mejores que PADRE-TCN.
+  boosting son entre un 1 % y un 2.4 % mejores que PADRE-TCN. Chronos y Moirai sin entrenar son los últimos: PADRE-TCN
+  los supera por un 15 % y un 8 %, con significancia.
 
 ### Prueba entre conjuntos
 
 ```{include} tablas/e3_friedman.md
 ```
 
-*Rangos de los 11 modelos (PADRE-TCN, los 8 del Top 10 con corridas, Ridge y gradient boosting) en los 4 conjuntos:
-el panel del IDEAM y los tres adicionales. No se promedian métricas de escalas distintas: cada conjunto aporta solo
+*Rangos de los 13 modelos (PADRE-TCN, el Top 10, Ridge y gradient boosting) en los 4 conjuntos: el panel del IDEAM y
+los tres adicionales. Chronos y Moirai entran con cabezal en el panel y sin entrenar en los adicionales. No se promedian métricas de escalas distintas: cada conjunto aporta solo
 rangos.*
 
 La prueba de Friedman con la corrección de Iman–Davenport no rechaza que todos los modelos tengan el mismo rango medio
-(p = `0.73`). Con 4 conjuntos y 11 modelos la potencia es baja, como advierte el enunciado: para que dos modelos fueran
-distintos según Nemenyi harían falta `7.55` rangos de diferencia, y la mayor diferencia observada es de `4.75`. Por eso
+(p = `0.44`). Con 4 conjuntos y 13 modelos la potencia es baja, como advierte el enunciado: para que dos modelos fueran
+distintos según Nemenyi harían falta `9.12` rangos de diferencia, y la mayor diferencia observada es de `8.25` (Ridge
+frente a Chronos). Por eso
 la conclusión se apoya también en la consistencia por conjunto: **ningún modelo gana en todos**. Ridge tiene el mejor
 rango medio y gana en dos conjuntos, pero queda 3.º en el panel del IDEAM; el Transformer es el mejor en el panel y
 6.º o peor en los otros tres.

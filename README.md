@@ -14,7 +14,7 @@ pre-registrada frente a 12 rivales y evaluación en tres conjuntos adicionales. 
 | Modelo original y pruebas | `src/original_model.py`, `tests/test_original_model.py` (`pytest tests`) |
 | Estándar, protocolo (tags `e3-estandar`, `e3-protocolo`), bitácora y procedencia | `experiments/` |
 | Modelo exportado | `artifacts/padre_v6.onnx`, `metadata.json`, `ida_y_vuelta.json` |
-| Tabla maestra de experimentos (1 452 corridas) | `resultados/e3/tabla_maestra.csv` |
+| Tabla maestra de experimentos (1 464 corridas) | `resultados/e3/tabla_maestra.csv` |
 | Ficha del modelo y declaración de los datos | `MODEL_CARD.md`, `DATA_STATEMENT.md` |
 | Entorno reproducible | `Dockerfile`; CI con pytest en `.github/workflows/pruebas.yml` |
 

@@ -1,15 +1,16 @@
 """Condición 4 de R3 (sección 8.4 del enunciado) y evaluación ampliada: PADRE-TCN frente a la familia de contrastes en
 los tres conjuntos adicionales (ETTh1, SDWPF y NOAA ISD-Lite Kansas), con las corridas de `e3_adicionales.py`.
 
-* Familia en cada conjunto: los 8 modelos del Top 10 con corridas (Chronos y Moirai sin entrenar no se corrieron en
-  los conjuntos adicionales; se declara) y los baselines fuertes Ridge y gradient boosting: 10 contrastes.
+* Familia en cada conjunto: el Top 10 y los baselines fuertes Ridge y gradient boosting: 12 contrastes, como en el
+  panel principal. Chronos y Moirai entran en su versión sin entrenar (cero disparos; `src/cero_adicionales.py`): su
+  versión con cabezal necesita los embeddings de cada conjunto y no cabe en el presupuesto (se declara).
 * Métrica: RMSE de cada corrida (origen, semilla) en las unidades del conjunto; media por origen y luego entre los 2
   orígenes. Las métricas de conjuntos distintos no se promedian entre sí.
 * Pruebas por conjunto (unidad: la corrida pareada por origen y semilla; 20 pares, 6 en STGCN e Informer en SDWPF y
   NOAA por el recorte declarado): t pareado y Wilcoxon de rangos con signo sobre las diferencias de RMSE; frente a los
-  baselines deterministas, las diferencias son las de cada corrida de PADRE con el baseline del mismo origen. Holm
-  sobre los 10 contrastes de cada conjunto, por prueba; la decisión usa el máximo de los dos p ajustados.
-* Entre conjuntos: Friedman con la corrección de Iman–Davenport sobre los rangos de los 11 modelos en los 4 conjuntos
+  baselines y a Chronos y Moirai sin entrenar (una corrida por origen), las diferencias son las de cada corrida de PADRE con el rival del mismo origen. Holm
+  sobre los 12 contrastes de cada conjunto, por prueba; la decisión usa el máximo de los dos p ajustados.
+* Entre conjuntos: Friedman con la corrección de Iman–Davenport sobre los rangos de los 13 modelos en los 4 conjuntos
   (panel principal y los tres adicionales).
 * Condición 4: PADRE es mejor en la métrica media que todos los rivales en al menos 2 de los 3 conjuntos y no es
   significativamente peor que ninguno en ninguno.
@@ -28,7 +29,9 @@ A = "resultados/e3/adicionales"
 CONJUNTOS = {"etth1": "ETTh1 (temperatura del aceite)", "sdwpf": "SDWPF (potencia, kW)",
              "noaa_kansas": "NOAA Kansas (viento, m/s)"}
 ENTRENABLES = ["Transformer", "KAN", "TCN", "STGCN", "GRU", "Informer", "DLinear", "PatchTST"]
+CERO = ["Chronos", "Moirai"]                      # sin entrenar: una corrida por origen
 BASELINES = ["Ridge", "Gradient boosting"]
+DETERMINISTAS = CERO + BASELINES
 REFERENCIAS = ["MLP", "CNN", "LSTM", "Persistencia"]
 
 
@@ -39,7 +42,8 @@ def corridas(conj):
         filas.append(d[["origen", "semilla", "rmse"]].assign(modelo=m))
     b = pd.read_csv(f"{A}/{conj}/baselines.csv")
     b = b[b.modelo.isin(BASELINES + ["Persistencia"])][["modelo", "origen", "rmse"]].assign(semilla=-1)
-    return pd.concat(filas + [b], ignore_index=True)
+    z = pd.read_csv(f"{A}/{conj}/cero.csv")[["modelo", "origen", "rmse"]].assign(semilla=-1)
+    return pd.concat(filas + [b, z], ignore_index=True)
 
 
 def media(d):
@@ -53,9 +57,9 @@ if __name__ == "__main__":
         med = media(d)
         pa = d[d.modelo == "PADRE"].set_index(["origen", "semilla"]).rmse
         filas = []
-        for r in ENTRENABLES + BASELINES:
+        for r in ENTRENABLES + DETERMINISTAS:
             dr = d[d.modelo == r]
-            if r in BASELINES:
+            if r in DETERMINISTAS:
                 base = dr.set_index("origen").rmse
                 dif = (pa - pa.index.get_level_values("origen").map(base).to_numpy()).to_numpy()
             else:
@@ -72,7 +76,7 @@ if __name__ == "__main__":
         t["p_max_holm"] = t[["t_p_holm", "wilcoxon_p_holm"]].max(axis=1)
         t["padre_mejor"] = t.diferencia < 0
         t["significativo"] = t.p_max_holm < 0.05
-        orden = med[["PADRE"] + ENTRENABLES + BASELINES].sort_values()
+        orden = med[["PADRE"] + ENTRENABLES + DETERMINISTAS].sort_values()
         res[conj] = dict(
             nombre=nombre, rmse_padre=float(med["PADRE"]), rmse_persistencia=float(med["Persistencia"]),
             rango_padre=int(list(orden.index).index("PADRE") + 1), de=len(orden),
@@ -89,8 +93,9 @@ if __name__ == "__main__":
         print(t[["rival", "pares", "media_rival", "diferencia", "diferencia_relativa", "t_p_holm", "wilcoxon_p_holm",
                  "significativo"]].round(4).to_string(index=False))
 
-    # Friedman con Iman–Davenport sobre los 4 conjuntos (panel principal + 3 adicionales)
-    modelos = ["PADRE"] + ENTRENABLES + BASELINES
+    # Friedman con Iman–Davenport sobre los 4 conjuntos (panel principal + 3 adicionales); en el panel principal,
+    # Chronos y Moirai son la versión con cabezal de la familia, y en los adicionales la versión sin entrenar
+    modelos = ["PADRE"] + ENTRENABLES + DETERMINISTAS
     princ = pd.read_csv("resultados/e3/estadistica/resumen_modelos.csv").set_index("modelo").rmse
     princ.index = princ.index.str.replace("_", " ")
     M = pd.DataFrame({"panel IDEAM": princ.reindex(modelos)} |

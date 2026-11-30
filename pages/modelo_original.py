@@ -86,7 +86,7 @@ def layout():
                    "PADRE-TCN no supera a los 12 rivales por más de δ = 0.02 m/s (el Transformer es mejor por 0.005 m/s, "
                    "con efecto despreciable). Sí cumple el hallazgo alternativo registrado antes de correr: es equivalente a "
                    "la TCN en RMSE (TOST) y tiene el menor Winkler de la familia en los 12 contrastes. No supera a los "
-                   "benchmarks con viento fuerte ni en los conjuntos adicionales (4.º de 11 en ETTh1, 10.º en SDWPF, 8.º en NOAA)."],
+                   "benchmarks con viento fuerte ni en los conjuntos adicionales (5.º de 13 en ETTh1, 11.º en SDWPF, 8.º en NOAA)."],
                   color="info"),
         dbc.Row([
             dbc.Col(dbc.Card(dbc.CardBody([html.H5("Procedencia del mecanismo"), html.P(

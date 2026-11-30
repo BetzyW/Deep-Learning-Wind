@@ -6,7 +6,7 @@
 # Reproduce los resultados principales del E3 desde los archivos versionados, sin reentrenar:
 #
 # 1. El modelo exportado (ONNX) y sus propiedades.
-# 2. Tabla de líderes desde la tabla maestra (1 452 corridas).
+# 2. Tabla de líderes desde la tabla maestra (1 464 corridas).
 # 3. H1 (superioridad en RMSE), H2 (intervalos) y la equivalencia con la TCN (TOST), recalculada.
 # 4. Calibración antes y después de recalibrar, y sensibilidad a la métrica.
 # 5. Evaluación ampliada: conjuntos adicionales, curva de muestra y perturbaciones.
@@ -121,9 +121,9 @@ print("Sensibilidad de H1 al MAE:", "ningún rival entrenado desde cero se super
 # ## 5. Evaluación ampliada
 
 # %%
-# Puesto de PADRE-TCN en cada conjunto adicional (RMSE medio de sus corridas), entre los 11 modelos evaluados en los
-# tres conjuntos (Chronos y Moirai no se corrieron en ellos; desviación declarada en el capítulo 8)
-F11 = ["PADRE"] + [m for m in FAMILIA if m not in ("Chronos", "Moirai")]
+# Puesto de PADRE-TCN en cada conjunto adicional (RMSE medio de sus corridas) entre los 13 modelos de la familia
+# (Chronos y Moirai, sin entrenar en estos conjuntos; capítulo 8)
+F11 = ["PADRE"] + FAMILIA
 for conj in ["etth1", "sdwpf", "noaa_kansas"]:
     r = tm[(tm.conjunto == conj) & tm.modelo.isin(F11)].groupby("modelo").rmse.mean().sort_values()
     print(f"{conj:12s}: PADRE-TCN {list(r.index).index('PADRE') + 1}.º de {len(r)} (RMSE {r['PADRE']:.4f})")
