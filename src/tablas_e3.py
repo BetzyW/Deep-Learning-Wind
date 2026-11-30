@@ -163,6 +163,7 @@ def potencia():
 def r3():
     r = json.load(open(f"{EST}/resumen.json"))["H1"]["regla_R3"]
     a = json.load(open(f"{E3}/adecuacion.json"))["PADRE"]
+    c4 = json.load(open(f"{E3}/adicionales/analisis.json", encoding="utf-8"))["condicion_4"]
     ok = lambda v: "✅ se cumple" if v is True else ("❌ no se cumple" if v is False else "⏳ " + str(v))
     filas = [
         ["1. Menor RMSE medio que los 12 rivales", ok(r["c1_menor_rmse_que_los_12"]),
@@ -170,8 +171,9 @@ def r3():
         ["2. Tres pruebas rechazan en los 12 contrastes, con Δ > δ", ok(r["c2_tres_pruebas_y_delta"]),
          "Las tres rechazan en 3 contrastes; solo en 2 (Chronos y Moirai) a favor de PADRE con \|Δ\| > δ"],
         ["3. Efecto no despreciable y límite inferior del IC > 0", ok(r["c3_ic_inferior_mayor_que_0"]), "—"],
-        ["4. Mejor en ≥ 2 de 3 conjuntos adicionales", ok(r["c4_conjuntos_adicionales"]),
-         "Se completa con el capítulo 8"],
+        ["4. Mejor en ≥ 2 de 3 conjuntos adicionales", ok(c4["cumple"]),
+         f"No es el mejor en ningún conjunto ({c4['conjuntos_donde_es_mejor_que_todos']} de 3) y es significativamente "
+         "peor que Ridge en ETTh1 y que 4 rivales en SDWPF y en NOAA (capítulo 8)"],
         ["5a. Supera a la persistencia", ok(r["c5_supera_persistencia"]), "Δ = `−0.150` m/s, las tres pruebas rechazan"],
         ["5b. Brecha entrenamiento–parada menor que δ", ok(r["c5_brecha_menor_que_delta"]),
          f"Brecha media `{a['brecha_absoluta_media']:+.3f}` m/s (gap_ratio mediano `{a['gap_ratio_mediana']:.3f}`)"],

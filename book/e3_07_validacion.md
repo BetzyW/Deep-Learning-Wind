@@ -246,9 +246,8 @@ al 5 %.*
 ```{include} tablas/e3_r3.md
 ```
 
-**PADRE-TCN no cumple R3.** Fallan las condiciones 1, 2, 3 y la parte de la brecha de la 5. La condición 4 (conjuntos
-adicionales) se completa en el capítulo de evaluación ampliada, pero no cambia el veredicto, porque bastaba con que
-fallara una. Según el árbol de decisión de la sección 6.6 del enunciado, el tope de la nota es **4.0**, siempre que se
+**PADRE-TCN no cumple R3.** Fallan las condiciones 1, 2, 3, 4 (conjuntos adicionales, capítulo de evaluación
+ampliada) y la parte de la brecha de la 5; bastaba con que fallara una. Según el árbol de decisión de la sección 6.6 del enunciado, el tope de la nota es **4.0**, siempre que se
 sostengan R1 (novedad, capítulo de literatura) y R2 (implementación propia, capítulo de implementación).
 
 El trabajo se sostiene en el **hallazgo alternativo declarado antes del tag (H2)**, que se cumple completo. PADRE-TCN
