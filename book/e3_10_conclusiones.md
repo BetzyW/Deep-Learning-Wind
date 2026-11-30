@@ -35,7 +35,7 @@
 ## Por qué no hay superioridad
 
 La causa no es la potencia: con 10 semillas, el diseño podía detectar diferencias desde `0.0014` m/s. Tampoco es la
-varianza entre semillas ni la falta de ajuste. La causa es el **techo de desempeño** que medimos en el E2: con las
+varianza entre semillas ni la falta de ajuste. La causa es el **techo de desempeño** que medí en el E2: con las
 mismas cuatro variables de entrada (velocidad, dirección y temperatura de la propia estación), todos los modelos
 entrenados extraen prácticamente la misma información. Quedan a `0.011` m/s entre sí, sus residuos están
 correlacionados en `0.99` y el 90 % de sus peores ventanas coinciden. Lo que falta para pronosticar mejor no está en
@@ -48,10 +48,10 @@ la ventana de entrada.
   PC; el entrenamiento es determinista (la reproducción dio predicciones idénticas), pero las GPU distintas pueden dar
   diferencias numéricas pequeñas entre modelos.
 * **Sesgo de selección del diseño.** Se evaluaron N_d = 9 variantes en una partición de desarrollo con una sola
-  semilla. La ventaja elegida podría ser en parte ruido; la mitigamos confirmando en otros datos (2025) con 10
+  semilla. La ventaja elegida podría ser en parte ruido; la mitigué confirmando en otros datos (2025) con 10
   semillas, y la ventaja en los intervalos se mantuvo.
 * **Validez de constructo.** El RMSE premia acercarse a la media y castiga poco la subestimación de los extremos; por
-  eso reportamos también el Winkler, el sesgo con viento fuerte y la cobertura. El intervalo conformal da una garantía
+  eso reporto también el Winkler, el sesgo con viento fuerte y la cobertura. El intervalo conformal da una garantía
   marginal: con viento fuerte la cobertura baja a `0.74`.
 * **Validez externa.** El modelo se diseñó para el viento horario del Caribe y no se trasladó bien a la potencia de
   turbinas. Los conjuntos adicionales se evaluaron con 2 orígenes, sin reajustar ningún modelo, y con Chronos y

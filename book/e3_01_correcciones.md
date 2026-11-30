@@ -2,7 +2,7 @@
 
 El bloque A del enunciado pide resolver todas las observaciones de la retroalimentación del E2. **El profesor no envió
 retroalimentación del E2** antes de esta entrega, así que no hay observaciones del docente que trazar. En su lugar
-documentamos con el mismo formato las correcciones que hicimos por **autorrevisión**: errores que encontramos nosotros
+documenté con el mismo formato las correcciones que hice por **autorrevisión**: errores que encontré yo
 y cambios que exige el E3. Si llega la retroalimentación, se agrega a esta tabla.
 
 ## Tabla de trazabilidad
@@ -28,7 +28,7 @@ Los cuatro primeros puestos (Transformer, TCN, Ridge y PatchTST) son los mismos 
 el 11.º hay intercambios (Informer sube del 7.º al 5.º y el MLP baja del 5.º al 7.º), pero vienen de cambios del RMSE de
 como mucho `0.0015` m/s, del orden de la variación entre semillas y muy por debajo de δ = `0.02`. **Las conclusiones
 del E2 no cambian**: todos los modelos entrenados quedan en una franja estrecha y ninguno se separa del resto por más de
-δ. Este ranking con 10 semillas es el que usamos como referencia en el E3.
+δ. Este ranking con 10 semillas es el que usé como referencia en el E3.
 
 ## Auditoría de fuga de información
 
@@ -62,7 +62,7 @@ tipo de equipo dentro de cada conjunto.
 
 ## Congelamiento de los benchmarks
 
-Antes de comparar con el modelo original, congelamos los resultados de los 13 modelos del benchmark y de los baselines:
+Antes de comparar con el modelo original, congelé los resultados de los 13 modelos del benchmark y de los baselines:
 `src/trazabilidad_e3.py` calcula el SHA-256 de **572 archivos** (métricas por corrida, configuraciones elegidas y
 predicciones por ventana) y los guarda en `experiments/benchmarks_congelados.csv`, con una huella global en
 `experiments/benchmarks_congelados.sha256`:

@@ -1,12 +1,12 @@
 # Los diez modelos del Top 10
 
-Este capítulo describe cada modelo del Top 10 tal como lo usamos: de dónde viene, cómo fluye la información, qué
+Este capítulo describe cada modelo del Top 10 tal como lo usé: de dónde viene, cómo fluye la información, qué
 calcula, qué aportó frente a lo anterior, qué problema resolvía en su artículo y cuánto cuesta. Todos reciben la misma
 entrada: una ventana de `L = 168` horas con `d = 4` variables por hora (velocidad, seno y coseno de la dirección y
 temperatura), escaladas con el entrenamiento de cada origen, y todos producen un solo número: la velocidad del viento
 24 horas después del final de la ventana (pronóstico directo).
 
-Los parámetros y las operaciones por ventana corresponden a la configuración final de cada modelo en nuestro problema
+Los parámetros y las operaciones por ventana corresponden a la configuración final de cada modelo en mi problema
 (arquitectura ganadora de la búsqueda o arquitectura publicada). Las operaciones se midieron con el contador de
 operaciones de PyTorch sobre una ventana, en modo de entrenamiento, porque en evaluación PyTorch usa para la atención
 un núcleo fusionado que el contador no registra. En la LSTM se calcularon con la fórmula de sus compuertas, porque el
@@ -42,7 +42,7 @@ flowchart LR
 
 **Formulación.** Cada bloque aplica atención de producto escalado,
 $\mathrm{Atención}(Q,K,V)=\mathrm{softmax}\!\left(QK^\top/\sqrt{d_k}\right)V$, con $Q = HW_Q$, $K = HW_K$, $V = HW_V$,
-seguida de una red densa por posición, ambas con conexión residual y normalización previa. Usamos solo el codificador,
+seguida de una red densa por posición, ambas con conexión residual y normalización previa. Usé solo el codificador,
 con `w_i / 16` cabezas, y la salida se lee en la última hora.
 
 **Innovación.** Sustituye la recurrencia por atención: cada hora de la ventana se relaciona directamente con todas las
@@ -52,7 +52,7 @@ demás, sin pasar la información paso a paso.
 sola corrida por configuración y sin pruebas de significancia.
 
 **Fortalezas y limitaciones.** Captura dependencias lejanas y se paraleliza bien; su costo crece con el cuadrado de la
-ventana y necesita muchos datos. En nuestro problema la arquitectura ganadora fue la de referencia (64, 64, 64).
+ventana y necesita muchos datos. En mi problema la arquitectura ganadora fue la de referencia (64, 64, 64).
 
 ## KAN
 
@@ -137,8 +137,8 @@ flowchart LR
 ```
 
 **Formulación.** Trata la serie como lenguaje: la escala por su media absoluta, la cuantiza en fichas y entrena un T5
-con entropía cruzada. Nosotros congelamos el modelo base (`amazon/chronos-t5-small`, 46 millones de parámetros),
-calculamos una vez la representación de cada ventana y solo entrenamos un cabezal de 3 capas densas con la misma
+con entropía cruzada. Yo congelé el modelo base (`amazon/chronos-t5-small`, 46 millones de parámetros),
+calculé una vez la representación de cada ventana y solo entrené un cabezal de 3 capas densas con la misma
 búsqueda de arquitectura.
 
 **Innovación.** Un modelo de lenguaje sin cambios de arquitectura, preentrenado con muchas series reales y sintéticas,
@@ -148,7 +148,7 @@ que pronostica sin entrenar en el conjunto nuevo.
 MASE agregados.
 
 **Fortalezas y limitaciones.** Sirve para muchas series sin ajuste; es univariado (no ve dirección ni temperatura) y el
-promedio de la representación que usamos pierde el orden de las horas.
+promedio de la representación que usé pierde el orden de las horas.
 
 ## GRU
 
@@ -216,7 +216,7 @@ flowchart LR
 plazo, lo que cuestiona su efectividad en series de tiempo.
 
 **Problema original.** Nueve conjuntos de pronóstico de largo plazo (ETT, Weather, Traffic, Electricity, Exchange,
-ILI), con MSE y MAE. Lo replicamos en ETTh1 (capítulo de revisión).
+ILI), con MSE y MAE. Lo repliqué en ETTh1 (capítulo de revisión).
 
 **Fortalezas y limitaciones.** Muy barato e interpretable; univariado y lineal, no capta interacciones.
 
@@ -233,15 +233,15 @@ flowchart LR
 ```
 
 **Formulación.** Un Transformer de solo codificador sobre parches, con atención que distingue variables y una mezcla
-de distribuciones como salida, preentrenado con el conjunto LOTSA. Igual que con Chronos, congelamos el modelo base
-(`Salesforce/moirai-1.0-R-small`, 14 millones de parámetros) y solo entrenamos el cabezal.
+de distribuciones como salida, preentrenado con el conjunto LOTSA. Igual que con Chronos, congelé el modelo base
+(`Salesforce/moirai-1.0-R-small`, 14 millones de parámetros) y solo entrené el cabezal.
 
 **Innovación.** Un único modelo para cualquier frecuencia y número de variables, con parches de varios tamaños.
 
 **Problema original.** Pronóstico probabilístico y de largo plazo en conjuntos fuera del entrenamiento (benchmark de
 Monash y otros), con CRPS, MSIS, MSE y MAE.
 
-**Fortalezas y limitaciones.** Universal y sin reentrenar; en nuestro uso, el promedio sobre los parches pierde el
+**Fortalezas y limitaciones.** Universal y sin reentrenar; en mi uso, el promedio sobre los parches pierde el
 último nivel observado, lo que explica en buena parte su mal desempeño (capítulo de discusión).
 
 ## PatchTST
@@ -268,6 +268,6 @@ temperatura.
 
 ## Qué reportan los artículos
 
-Según lo que revisamos, ninguno de los diez artículos compara modelos con pruebas de significancia; la mayoría reporta
+Según lo que revisé, ninguno de los diez artículos compara modelos con pruebas de significancia; la mayoría reporta
 una sola corrida o el promedio de pocas sin intervalos. Esa es una de las razones del diseño de este benchmark: varias
 semillas, la estación como unidad de independencia y tres pruebas por contraste.

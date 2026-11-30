@@ -2,11 +2,11 @@
 
 ## Resumen ejecutivo
 
-Pronosticamos la velocidad del viento a 24 h en 62 estaciones del IDEAM en el Caribe colombiano. Proponemos
+Pronostico la velocidad del viento a 24 h en 62 estaciones del IDEAM en el Caribe colombiano. Propongo
 **PADRE-TCN**, un modelo original que predice la diferencia respecto de la misma hora de los seis días anteriores
 (anclas), transferido de la regresión por diferencias de la química y de las redes gemelas, con una diferencia
 **antisimétrica por construcción** (demostrada y verificada con error exactamente 0) y con la dispersión entre anclas
-como medida de incertidumbre. Lo comparamos, con un protocolo pre-registrado, contra 12 rivales (el Top 10 del E2,
+como medida de incertidumbre. Lo comparé, con un protocolo pre-registrado, contra 12 rivales (el Top 10 del E2,
 Ridge y gradient boosting), con 10 semillas, 4 trimestres de prueba de 2025, tres pruebas por contraste y Holm.
 **No supera a la familia en RMSE** (`0.7239` m/s; el Transformer es `0.005` m/s mejor, por debajo del margen
 δ = `0.02`), así que el tope de la nota es 4.0. **Sí cumple el hallazgo alternativo pre-registrado**: es equivalente a
@@ -18,8 +18,8 @@ vientos fuertes del paper guía persiste (`−1.21` m/s).
 ## Problema y motivación
 
 El pronóstico del viento a un día sirve para planear la operación de los parques eólicos de La Guajira y la
-seguridad de puertos y aeropuertos del Caribe. En el E2 comparamos los 10 modelos más representativos de la
-literatura y encontramos dos cosas: todos quedan en una franja de `0.011` m/s (un techo de desempeño con estas
+seguridad de puertos y aeropuertos del Caribe. En el E2 comparé los 10 modelos más representativos de la
+literatura y encontré dos cosas: todos quedan en una franja de `0.011` m/s (un techo de desempeño con estas
 entradas) y todos subestiman los vientos fuertes, como el paper guía (DLinear). El E3 busca un mecanismo nuevo que,
 aunque no rompa el techo, aporte algo que los demás no tienen.
 
@@ -62,4 +62,4 @@ aunque no rompa el techo, aporte algo que los demás no tienen.
 | 10. Conclusiones y limitaciones | Hallazgos, veredicto, amenazas a la validez, trabajo futuro y declaración de IA |
 | 11. Reproducibilidad | Entorno, semillas, tabla maestra y lista de verificación |
 
-**Dashboard:** no aplica (opcional en nuestro caso; ver el capítulo 9).
+**Dashboard:** no aplica (opcional en mi caso; ver el capítulo 9).

@@ -2,7 +2,7 @@
 
 Los 10 modelos del Top 10 (Transformer, KAN, TCN, STGCN, Chronos, GRU, Informer, DLinear, Moirai y PatchTST) y los
 baselines fuertes (Ridge y gradient boosting) se eligieron con la revisión sistemática del E2. Su definición, su
-fuente y su implementación están en el capítulo de modelos del E2; aquí reportamos sus mejores configuraciones, el
+fuente y su implementación están en el capítulo de modelos del E2; aquí reporto sus mejores configuraciones, el
 criterio con que se eligieron y la exportación (bloque B del enunciado).
 
 ## Presupuesto de ajuste y criterio de selección
@@ -35,7 +35,7 @@ búsqueda de arquitectura, que usan la del trabajo original.*
 otros 9 modelos, PADRE-TCN entre ellos (capítulo de validación).
 
 **Sesgo del ganador.** La arquitectura de cada modelo se eligió con un solo origen de validación, y el mínimo de varios
-valores ruidosos es optimista. En el E2 lo medimos repitiendo la mejor, la elegida y la peor arquitectura en los otros
+valores ruidosos es optimista. En el E2 lo medí repitiendo la mejor, la elegida y la peor arquitectura en los otros
 tres orígenes de validación: la ventaja de la mejor bajó en promedio de `0.011` a `0.008` m/s (cerca de un tercio era
 suerte) y se mantuvo en 13 de 16 contrastes. Por eso el RMSE de validación no se usa como estimación del desempeño: el
 desempeño se mide solo en la prueba.
@@ -47,8 +47,8 @@ desempeño se mide solo en la prueba.
   `artifacts/ida_y_vuelta.json`: en 84 998 ventanas reales, la diferencia máxima entre onnxruntime y PyTorch es
   `2.4e-6` m/s (tolerancia `1e-4`) y el RMSE del modelo exportado es el mismo del modelo en memoria.
 * **Benchmarks.** De cada modelo se guardaron los pesos de la primera semilla en el último origen de prueba
-  (`resultados/e2/finales/{modelo}/2025-10-01_1000.pt`), con su configuración. **No los exportamos a ONNX**: la
-  exportación de los benchmarks servía al dashboard, que en nuestro caso es opcional y no se implementó (capítulo 9).
+  (`resultados/e2/finales/{modelo}/2025-10-01_1000.pt`), con su configuración. **No los exporté a ONNX**: la
+  exportación de los benchmarks servía al dashboard, que en mi caso es opcional y no se implementó (capítulo 9).
 * **Checkpoint.** Se guardan los pesos y la configuración completa; el estado del optimizador no se guardó, porque
   ningún modelo se reanuda desde un punto intermedio: cada corrida se repite desde cero con su semilla y da el mismo
   resultado (capítulo de reproducibilidad).
@@ -57,7 +57,7 @@ desempeño se mide solo en la prueba.
 ## Costo de inferencia
 
 Los parámetros, los FLOPs y la latencia por ventana en CPU están en la tabla de arriba y, con lote de 1 024 ventanas,
-en la tabla de equidad del capítulo de validación. Reportamos la mediana de 50 repeticiones con lote 1 y de 10 con
-lote 1 024; no medimos el percentil 95 ni la memoria pico en CPU. La memoria pico en GPU está en el capítulo de
+en la tabla de equidad del capítulo de validación. Reporto la mediana de 50 repeticiones con lote 1 y de 10 con
+lote 1 024; no medí el percentil 95 ni la memoria pico en CPU. La memoria pico en GPU está en el capítulo de
 evaluación ampliada. PADRE-TCN cuesta lo mismo que la TCN de la que parte,
 menos que el Transformer y mucho menos que STGCN e Informer.

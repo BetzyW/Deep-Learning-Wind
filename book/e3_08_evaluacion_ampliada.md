@@ -128,7 +128,7 @@ inicialización.
 
 ## Perturbaciones controladas
 
-Aplicamos a la entrada las mismas tres perturbaciones del E2, con tres severidades cada una, sobre todas las ventanas
+Apliqué a la entrada las mismas tres perturbaciones del E2, con tres severidades cada una, sobre todas las ventanas
 de prueba del origen 2025-10-01 y con 3 semillas por modelo.
 
 ```{include} tablas/e3_perturbaciones.md
@@ -170,15 +170,15 @@ de puntuación propia para intervalos {cite}`gneiting2007`, con cobertura `0.898
 * **Calibración del pronóstico puntual.** Mincer–Zarnowitz no rechaza a = 0 y b = 1 en el agregado (p = `0.92`), mejor
   que la TCN (p = `0.17`).
 * **Limitación de la predicción conformal.** El método supone intercambiabilidad, que los datos temporales no
-  cumplen del todo. Lo mitigamos calibrando con orígenes distintos del evaluado y verificando la cobertura por
+  cumplen del todo. Lo mitigué calibrando con orígenes distintos del evaluado y verificando la cobertura por
   trimestre; la cobertura condicional con viento fuerte muestra que la garantía es marginal, no condicional.
-* No calculamos el CRPS de PADRE-TCN: el modelo da un intervalo, no una distribución completa.
+* No calculé el CRPS de PADRE-TCN: el modelo da un intervalo, no una distribución completa.
 
 **Calibración antes y después de la recalibración** (`src/calibracion_e3.py`, análisis posterior a la confirmación). Para
-cada ventana construimos una distribución predictiva de dos maneras. *Antes* de recalibrar, una normal centrada en el
+cada ventana construí una distribución predictiva de dos maneras. *Antes* de recalibrar, una normal centrada en el
 pronóstico con el normalizador del intervalo usado tal cual como desviación (PADRE-TCN: `√(disp² + std24²)`; rivales:
 `std24`). *Después*, la recalibración conformal del protocolo, con la distribución empírica de los residuos
-normalizados de los otros tres trimestres. Medimos, sobre las 215 286 ventanas de prueba y en promedio de las 10
+normalizados de los otros tres trimestres. Medí, sobre las 215 286 ventanas de prueba y en promedio de las 10
 semillas: el ECE de regresión {cite}`kuleshov2018` (la diferencia media entre la frecuencia observada y la nominal en los
 niveles 5 %, 10 %, …, 95 %), la cobertura del intervalo al 90 %, el Brier del evento «viento ≥ 6 m/s» y la pendiente y
 el intercepto de calibración de ese evento (regresión logística de la ocurrencia sobre el logit de la probabilidad;
@@ -201,7 +201,7 @@ calibración perfecta: intercepto 0 y pendiente 1).
 ## Eficiencia y frontera de Pareto
 
 El costo de cada modelo (parámetros, FLOPs y latencia en la misma CPU) está en la tabla de equidad del capítulo de
-validación. Con esos valores y el desempeño, buscamos los modelos **no dominados**: aquellos para los que ningún otro
+validación. Con esos valores y el desempeño, busqué los modelos **no dominados**: aquellos para los que ningún otro
 es a la vez más barato y mejor.
 
 * **Latencia en CPU frente al Winkler:** la frontera la forman **DLinear, KAN y PADRE-TCN**. PADRE-TCN es el único con
@@ -247,7 +247,7 @@ persistencia comparte menos (correlación `0.81`), porque falla de otra manera.
 
 ## Reducción del tamaño de muestra
 
-Reentrenamos PADRE-TCN (diseño V6, hiperparámetros congelados) y la TCN del E2 (el benchmark del que parte, de tamaño
+Reentrené PADRE-TCN (diseño V6, hiperparámetros congelados) y la TCN del E2 (el benchmark del que parte, de tamaño
 comparable) en el último origen de prueba (2025-10-01) con el 10 %, el 25 % y el 50 % de las ventanas de ajuste
 (submuestra aleatoria fija), semillas 1000–1002; el 100 % sale de las corridas confirmatorias y finales con las mismas
 semillas (`src/curva_muestra_e3.py`, `resultados/e3/curva_muestra.csv`; análisis posterior a la confirmación).

@@ -8,7 +8,7 @@ Deep Learning en cada ventana es la media de sus 6 semillas declaradas (1000–1
 ## Replicación del paper guía
 
 La replicación de DLinear en ETTh1 se presenta en el capítulo de revisión: con las condiciones originales del
-artículo obtuvimos un MSE de `0.379` (IC 95 % [`0.370`, `0.389`], 5 semillas) frente al `0.375` reportado, y se
+artículo obtuve un MSE de `0.379` (IC 95 % [`0.370`, `0.389`], 5 semillas) frente al `0.375` reportado, y se
 cumplió el criterio de éxito fijado antes de correrla.
 
 ## Benchmark
@@ -24,7 +24,7 @@ entre el de la persistencia.
 
 La misma tabla con el formato de la plantilla A.2 del enunciado agrega la variación entre semillas, la calibración,
 la robustez y el costo. La columna de media ± DE trata cada semilla por separado, mientras que la del IC usa el
-pronóstico promedio de las 6 semillas, que es un poco mejor. Para la calibración damos la pendiente b de
+pronóstico promedio de las 6 semillas, que es un poco mejor. Para la calibración doy la pendiente b de
 Mincer–Zarnowitz y el p conjunto de a = 0 y b = 1. El índice de robustez es el aumento relativo medio del RMSE ante
 las tres perturbaciones; solo se midió en los tres mejores. La latencia está medida en CPU con 4 hilos, por ventana,
 con lote 1 y con lote 1 024 (`src/costo_inferencia.py`); entre dos mediciones varía hasta un 30 % con lote 1, así que
@@ -79,12 +79,12 @@ Ridge queda fuera por poco (p = `0.054`), y CNN, DLinear, Chronos, Moirai y la p
 
 El mejor preentrenado (Chronos) es peor que el mejor modelo desde cero (Transformer) por `0.127` m/s de RMSE medio por
 estación, con IC 90 % de [`0.087`, `0.166`]. El TOST con ±δ no declara equivalencia (p ≈ `1.0`) y Wilcoxon confirma
-la dirección (p < `0.001`) {cite}`schuirmann1987`. **H2 se rechaza**: en nuestra adaptación, los preentrenados no son
+la dirección (p < `0.001`) {cite}`schuirmann1987`. **H2 se rechaza**: en mi adaptación, los preentrenados no son
 equivalentes a los modelos desde cero, sino claramente peores.
 
 ### Chronos y Moirai sin entrenar (análisis secundario)
 
-Para saber si el resultado se debe a los modelos o a nuestra adaptación, evaluamos Chronos y Moirai con sus pesos
+Para saber si el resultado se debe a los modelos o a mi adaptación, evalué Chronos y Moirai con sus pesos
 oficiales y su propio decodificador, sin ningún entrenamiento (*zero-shot*, enmienda 9). Usan el mismo contexto de
 168 h de la velocidad, y el pronóstico es la mediana de sus trayectorias. Moirai corrió en una L4 de Colab (de 13 a 25 s por
 origen) y Chronos en una A100 (de 1.5 a 4 min por origen), sobre las mismas ventanas que el benchmark (`src/preentrenados.py`, `src/cero_disparos.py`).
@@ -95,12 +95,12 @@ de las 6 semillas declaradas:
 ```
 
 Las pruebas, con la estación como unidad. La diferencia es la del modelo sin entrenar menos la del rival, así que un
-valor negativo lo favorece. Es un análisis exploratorio, así que no aplicamos Holm:
+valor negativo lo favorece. Es un análisis exploratorio, así que no apliqué Holm:
 
 ```{include} tablas/e2_cero_pruebas.md
 ```
 
-- **Sin entrenar son mejores que con nuestro cabezal**, en los 4 orígenes. En Moirai la mejora es grande y clara
+- **Sin entrenar son mejores que con mi cabezal**, en los 4 orígenes. En Moirai la mejora es grande y clara
   (`0.238` m/s por estación). En Chronos el RMSE global baja en todos los orígenes, pero por estación la diferencia
   no es significativa (p = `0.219`), porque en algunas estaciones el cabezal sí le ayuda.
 - **Los dos le ganan a la persistencia**, que Moirai con cabezal no lograba.
@@ -108,7 +108,7 @@ valor negativo lo favorece. Es un análisis exploratorio, así que no aplicamos 
   del Transformer y `0.031` m/s por encima de Ridge. El TOST no declara equivalencia con ninguno. **H2 se rechaza
   también con los modelos en su uso original.**
 
-Los dos modelos también dan cuantiles, así que medimos su intervalo del 80 % (cuantiles 0.1 a 0.9) y el sesgo en las
+Los dos modelos también dan cuantiles, así que medí su intervalo del 80 % (cuantiles 0.1 a 0.9) y el sesgo en las
 4 136 ventanas con viento observado de 6 m/s o más:
 
 ```{include} tablas/e2_cero_cobertura.md
@@ -155,7 +155,7 @@ Lo que dicen estos resultados:
   equivalentes al mejor con ±δ. El ganador es "el mejor entre equivalentes", no un óptimo claro.
 - **El cribado de la fase 1 fue poco informativo.** La correlación de rangos entre fases en los finalistas es baja o
   negativa en 6 de 9 modelos (en TCN, ρ = `−0.90`): con una semilla y 12 épocas, el orden de la fase 1 no anticipa
-  el de la fase 2. Lo declaramos como limitación: la fase 1 fue un cribado, como estaba preregistrado, y el ganador es
+  el de la fase 2. Lo declaro como limitación: la fase 1 fue un cribado, como estaba preregistrado, y el ganador es
   el mejor entre los finalistas, no necesariamente el mejor de las 1 000.
 - **Ganadores en el borde.** Los ganadores de MLP, LSTM, TCN, KAN y Chronos tienen al menos una capa en 16 o 256;
   ninguno tiene todas las capas en un extremo, así que no hay señal de que el espacio se quedara corto.
@@ -184,17 +184,17 @@ que entra directo a la fase 2 y por eso no aparece en la fase 1.
   pone la representación congelada.
 
 **Sesgo del ganador.** La "mejor" de la fase 2 se eligió por tener el menor RMSE en un solo origen, y el mínimo de
-varios valores ruidosos siempre es optimista. Lo medimos con la validación de la sección siguiente. Comparamos la
+varios valores ruidosos siempre es optimista. Lo medí con la validación de la sección siguiente. Comparé la
 ventaja de la mejor frente a la elegida y a la peor, primero en el origen donde se eligió y luego en los otros tres
 (`resultados/e2/busqueda_analisis/sesgo_ganador.csv`). En promedio, la ventaja baja de `0.011` m/s a `0.008` m/s, es
 decir, cerca de un tercio era suerte. La ventaja se mantiene en 13 de los 16 contrastes. En CNN, Transformer y Moirai
-se invierte frente a una de las rivales. Por eso no reportamos el RMSE de validación del ganador como estimación de su
+se invierte frente a una de las rivales. Por eso no reporto el RMSE de validación del ganador como estimación de su
 desempeño: el desempeño se mide solo en la prueba, con las corridas finales.
 
 ## Validación de la selección con origen móvil
 
 La fase 2 eligió cada arquitectura con un solo origen de validación (2024-10-01, enmienda 3). Para medir qué tanto
-depende la elección de ese trimestre, volvimos a entrenar tres finalistas de cada modelo en los otros tres orígenes
+depende la elección de ese trimestre, volví a entrenar tres finalistas de cada modelo en los otros tres orígenes
 de validación de 2024, con las semillas 2001 y 2002 y el mismo presupuesto de la fase 2 (enmienda 8). Las tres
 arquitecturas se fijaron por regla antes de correr: la **elegida**, la **mejor** de la fase 2 y la **peor** de los
 10 finalistas. En KAN la mejor de la fase 2 es la elegida. En Transformer la elegida es la referencia
@@ -217,19 +217,19 @@ Lo que muestra:
 - **El trimestre pesa mucho más que la arquitectura.** Entre orígenes, el RMSE de una misma arquitectura varía entre
   `0.11` y `0.16` m/s. Entre las tres arquitecturas de un modelo, la diferencia de la media de los 4 orígenes es de
   `0.03` m/s como mucho. Es el
-  mismo patrón que vemos en la prueba, donde el origen explica casi toda la varianza.
+  mismo patrón que veo en la prueba, donde el origen explica casi toda la varianza.
 - **La excepción son los cabezales de Moirai.** Su elegida queda `0.027` m/s por encima de la mejor de las tres, que es
   la peor de la fase 2. Con un solo origen, la selección del cabezal de Moirai fue ruidosa. No cambia ninguna
   conclusión: cualquier cabezal de Moirai queda muy por detrás de Moirai sin entrenar (sección de RQ2) y de los
   modelos desde cero.
-- **El equipo no cambia el resultado.** Las 9 corridas de GRU que hicimos primero en el PC difieren en milésimas de
+- **El equipo no cambia el resultado.** Las 9 corridas de GRU que hice primero en el PC difieren en milésimas de
   las mismas corridas en Colab (`resultados/e2/busqueda/GRU_origenes_pc_rtx4060.csv`), y el Transformer combina
   6 corridas del PC y 6 de Colab. Lo que sí cambia es el tiempo: una corrida del Transformer tardó de 37 a 104 minutos
   en el PC y de 3 a 5 minutos en la A100 de Colab.
 
 ## Techo de desempeño, potencia y varianza
 
-**Techo.** Usamos dos cotas: el promedio de los pronósticos de los 13 modelos diversos entrenados desde cero y
+**Techo.** Usé dos cotas: el promedio de los pronósticos de los 13 modelos diversos entrenados desde cero y
 clásicos (RMSE `0.690`), y un oráculo que elige el mejor modelo en cada estación mirando la prueba (`0.688`, cota
 optimista). Con la persistencia como base, la distancia normalizada del mejor modelo al techo es γ = `0.011` con el
 conjunto y γ = `0.023` con el oráculo: **el mejor modelo ya cubrió el 98–99 % del margen alcanzable** y cualquier
@@ -250,7 +250,7 @@ pronostica.
 
 ## Errores y casos difíciles
 
-Tomamos los errores grandes (el 10 % de mayor |error| de cada modelo) y etiquetamos 160 por modelo, estratificados por
+Tomé los errores grandes (el 10 % de mayor |error| de cada modelo) y etiqueté 160 por modelo, estratificados por
 trimestre, con categorías fijas y excluyentes aplicadas por reglas (`src/errores_e2.py`).
 
 ```{include} tablas/e2_errores.md
@@ -271,10 +271,10 @@ arquitectura, lo que coincide con el γ cercano a cero.
 Al revisar el E1, el profesor Rubio observó que las curvas de aprendizaje de entrenamiento y de validación estaban muy
 separadas. Sugirió aplicar la validación cruzada para series de tiempo de la sección 2.21 del curso con una muestra
 reducida, para que el cómputo cupiera. La muestra es una sola estación, la de menos datos faltantes (Aeropuerto Los
-Garzones, Montería), con las últimas 12 000 h (19-ago-2024 a 31-dic-2025). Reservamos el 10 % final como holdout y
-partimos el resto con *forward chaining* de la librería `tsxv`, con salto de 24 h, lo que da entre 334 y 401 pliegues
-según la entrada. Probamos una rejilla de MLP (1 a 3 capas de {32, 64, 128, 256} neuronas, con dropout de 0.5
-activable por capa; 584 configuraciones) con entradas de 24, 48, 96 y 192 h. Seleccionamos con el criterio del curso,
+Garzones, Montería), con las últimas 12 000 h (19-ago-2024 a 31-dic-2025). Reservé el 10 % final como holdout y
+partí el resto con *forward chaining* de la librería `tsxv`, con salto de 24 h, lo que da entre 334 y 401 pliegues
+según la entrada. Probé una rejilla de MLP (1 a 3 capas de {32, 64, 128, 256} neuronas, con dropout de 0.5
+activable por capa; 584 configuraciones) con entradas de 24, 48, 96 y 192 h. Seleccioné con el criterio del curso,
 gap_ratio = |RMSE de entrenamiento final − mejor RMSE de validación| / mejor RMSE de validación < 0.15
 (`src/timeseries_cv.py`, `src/tsxv_extras.py`).
 
@@ -305,7 +305,7 @@ Lo que muestra:
   fuera bloques enteros de tiempo: da un error mayor (`0.63`–`0.65`) y una dispersión entre pliegues cuatro veces
   mayor, que es la estimación más honesta para un pronóstico futuro.
 
-**Qué pasa con el criterio del profesor en el benchmark completo.** Aplicamos el mismo gap_ratio a los entrenamientos
+**Qué pasa con el criterio del profesor en el benchmark completo.** Apliqué el mismo gap_ratio a los entrenamientos
 de la fase 2 del E2, que usan las 62 estaciones (decenas de miles de ventanas por origen) y una entrada de 168 h. La
 brecha mediana es de solo 1–6 % según el modelo, y pasan el filtro entre el 96 y el 100 % de los entrenamientos:
 
@@ -346,8 +346,8 @@ que sí muestra es que no hay sobreajuste visible.
 
 ### Intervalos de predicción
 
-Construimos intervalos conformales por estación con los residuos absolutos del último origen de validación (2024-10-01)
-y los evaluamos en la prueba de 2025. La cobertura condicional se mide por terciles del valor pronosticado.
+Construí intervalos conformales por estación con los residuos absolutos del último origen de validación (2024-10-01)
+y los evalué en la prueba de 2025. La cobertura condicional se mide por terciles del valor pronosticado.
 
 ```{include} tablas/e2_intervalos.md
 ```
@@ -361,7 +361,7 @@ CRPS (`0.358`–`0.361` m/s), así que tampoco en incertidumbre hay un ganador.
 
 ### Robustez
 
-Perturbamos la entrada de prueba del último origen de tres formas: ruido gaussiano, horas faltantes (puestas en la
+Perturbé la entrada de prueba del último origen de tres formas: ruido gaussiano, horas faltantes (puestas en la
 media del escalado) y un quiebre de nivel de la velocidad en las últimas 72 h. Los niveles están en unidades de
 desviación estándar del escalado, y cada valor es la media de 3 semillas. El índice de degradación es el área bajo la
 curva del aumento relativo de RMSE frente al nivel, promediada entre las tres perturbaciones (menor es mejor).
@@ -377,9 +377,9 @@ porque el panel del IDEAM tiene muchos huecos.
 
 ### Interpretabilidad
 
-Calculamos gradientes integrados sobre 2 000 ventanas de prueba por modelo y semilla, por hora de la ventana y por
-variable. Para comprobar que las atribuciones son fieles, borramos el 10 % de las horas más importantes y lo
-comparamos con borrar el 10 % al azar:
+Calculé gradientes integrados sobre 2 000 ventanas de prueba por modelo y semilla, por hora de la ventana y por
+variable. Para comprobar que las atribuciones son fieles, borré el 10 % de las horas más importantes y lo
+comparé con borrar el 10 % al azar:
 
 | Modelo | Cambio del pronóstico al borrar las horas más importantes | Al borrar horas al azar | Estabilidad entre semillas (Spearman) | Peso de la velocidad |
 |---|---|---|---|---|
@@ -396,7 +396,7 @@ las más estables entre semillas, y las del Transformer las menos.
 
 ## Estudio de ablación
 
-Tomamos la TCN, primera en el ranking de Friedman, con su configuración final fija, y le quitamos un componente a la
+Tomé la TCN, primera en el ranking de Friedman, con su configuración final fija, y le quité un componente a la
 vez. Cada variante se reentrenó en los cuatro orígenes de prueba con las 6 semillas declaradas, y se comparó con la
 TCN completa con Wilcoxon por estación, Diebold–Mariano y Holm sobre las tres variantes (`src/ablacion.py`). Como se
 declaró en la enmienda 7, es un análisis secundario hecho después de ver la prueba.
@@ -415,11 +415,11 @@ declaró en la enmienda 7, es un análisis secundario hecho después de ver la p
 
 ## Reproducción independiente
 
-**Desde las predicciones.** Recalculamos el RMSE y el MAE de las 520 corridas finales de los 13 modelos de Deep Learning
+**Desde las predicciones.** Recalculé el RMSE y el MAE de las 520 corridas finales de los 13 modelos de Deep Learning
 directamente desde las predicciones guardadas y los datos del panel, por un camino de código distinto al del
 entrenamiento. La discrepancia máxima es de `1.3e-07` m/s, que es solo redondeo.
 
-**Reentrenando en otro equipo.** Volvimos a entrenar desde cero en el PC del equipo (RTX 4060 Ti) cinco corridas que
+**Reentrenando en otro equipo.** Volví a entrenar desde cero en el PC (RTX 4060 Ti) cinco corridas que
 se habían hecho en Colab (A100), con la misma semilla y la misma configuración:
 
 ```{include} tablas/e2_reproduccion.md

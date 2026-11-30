@@ -1,7 +1,7 @@
 # Dashboard y despliegue
 
 El dashboard predictivo en Dash Plotly y su despliegue en Render (bloques E y F del enunciado) **son opcionales** en
-nuestro caso y **no se implementaron**. Concentramos el tiempo en el modelo original y en su validación estadística,
+mi caso y **no se implementaron**. Concentré el tiempo en el modelo original y en su validación estadística,
 que son los bloques que definen el tope de la nota.
 
 Lo que sí quedó listo, y es la base de un despliegue futuro:

@@ -49,7 +49,7 @@ def layout():
                      "Hay cambios de nivel y huecos entre años en varias estaciones; el modelo se entrena con ventanas completas "
                      "y se reentrena en cada trimestre de prueba.")], md=6)]),
         dbc.Row([dbc.Col([dcc.Graph(id="eda-cajas"), insight(
-            "La distribución cambia entre años (cambio de distribución entre particiones): por eso validamos con el bloque "
+            "La distribución cambia entre años (cambio de distribución entre particiones): por eso se valida con el bloque "
             "más reciente antes de cada origen y no con un año fijo.")], md=6),
                  dbc.Col([dcc.Graph(id="eda-mapa"), insight(
                      "Los vientos más fuertes están en La Guajira y la costa; el interior es más calmado. Un solo modelo debe "

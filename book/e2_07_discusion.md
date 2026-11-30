@@ -19,15 +19,15 @@ cuatro veces menor que δ (diferencia mínima detectable de `0.0045` m/s), así 
 no es falta de datos. Con estas entradas, la mejor red no le saca a un modelo lineal bien ajustado una diferencia que
 importe en la práctica.
 
-**RQ2: los preentrenados no alcanzan a los modelos entrenados.** Con nuestra adaptación, Chronos apenas mejora a la
+**RQ2: los preentrenados no alcanzan a los modelos entrenados.** Con mi adaptación, Chronos apenas mejora a la
 persistencia y Moirai es peor que ella. Sin entrenar los dos mejoran, pero siguen por detrás de los modelos desde cero
-y de Ridge. Lo discutimos en su propia sección más abajo.
+y de Ridge. Lo discutí en su propia sección más abajo.
 
 **RQ3: la limitación del paper guía es de toda la familia.** DLinear subestima los vientos fuertes, pero también lo hacen
 el Transformer, la TCN, la KAN, Ridge y los demás, con magnitudes casi iguales. Esto es lo que se espera de cualquier
 modelo entrenado con error cuadrático: el pronóstico que minimiza el error cuadrático es la media condicional, y la
 media condicional queda por debajo cuando el valor observado es extremo. Que hasta la persistencia subestime
-(`−0.76` m/s) muestra que una parte del sesgo viene de condicionar en la observación: si elegimos las horas en que el
+(`−0.76` m/s) muestra que una parte del sesgo viene de condicionar en la observación: si se eligen las horas en que el
 viento fue fuerte, cualquier pronóstico que no sabía que lo sería queda por debajo. La otra parte (la diferencia entre
 `−0.76` y `−1.2`) sí es propia de los modelos, que se acercan a la media más que la persistencia.
 
@@ -72,25 +72,25 @@ frágiles ante un quiebre de nivel o ante horas faltantes, y la que hace que sus
 menos justo cuando pronostican viento alto. La incertidumbre crece con el nivel del viento, y un modelo para el E3
 debería modelarla en lugar de suponerla constante.
 
-## Los preentrenados: el modelo o nuestra adaptación
+## Los preentrenados: el modelo o mi adaptación
 
 Chronos y Moirai se diseñaron para pronosticar sin entrenar en el conjunto nuevo (*zero-shot*), con su propio
-decodificador {cite}`ansari2024,woo2024`. Nosotros los usamos de otra forma: congelamos el modelo base, resumimos su
-representación con un **promedio** sobre las horas (Chronos) o los parches (Moirai) y entrenamos un cabezal denso con
-la misma búsqueda de arquitectura que los demás. Elegimos esta adaptación para que todos los modelos tuvieran el mismo
+decodificador {cite}`ansari2024,woo2024`. Yo los usé de otra forma: congelé el modelo base, resumí su
+representación con un **promedio** sobre las horas (Chronos) o los parches (Moirai) y entrené un cabezal denso con
+la misma búsqueda de arquitectura que los demás. Elegí esta adaptación para que todos los modelos tuvieran el mismo
 presupuesto de ajuste y la misma salida, pero tiene tres consecuencias que explican buena parte del mal resultado:
 
 - **El promedio borra el orden temporal.** Para un pronóstico a 24 h lo más informativo es el nivel reciente; al
   promediar, la hora 168 pesa lo mismo que la hora 1. En Moirai, donde los parches son de 32 h, el último nivel
   observado se diluye todavía más, y por eso es peor que la persistencia.
-- **Son univariados en nuestro uso.** No ven la dirección ni la temperatura, que los modelos desde cero sí reciben.
+- **Son univariados en mi uso.** No ven la dirección ni la temperatura, que los modelos desde cero sí reciben.
 - **El escalado propio de cada modelo se pierde.** Chronos y Moirai normalizan cada ventana internamente; el cabezal
   recibe una representación sin la escala original y tiene que recuperarla.
 
 Por eso la respuesta a RQ2 debe leerse como "**los preentrenados congelados con un resumen por promedio** no son
 equivalentes a los modelos desde cero", no como un juicio general sobre los modelos fundacionales.
 
-Para separar el modelo de la adaptación, corrimos además Chronos y Moirai **sin entrenar**, con su propio
+Para separar el modelo de la adaptación, corrí además Chronos y Moirai **sin entrenar**, con su propio
 decodificador (enmienda 9, análisis secundario). El resultado responde la pregunta en dos partes:
 
 - **La adaptación sí los empeoró.** Sin entrenar, Moirai baja su RMSE medio por estación en `0.238` m/s frente a su
@@ -101,18 +101,18 @@ decodificador (enmienda 9, análisis secundario). El resultado responde la pregu
   y `0.031` m/s por encima de Ridge, y el TOST tampoco declara equivalencia. La conclusión de H2 se sostiene con la
   adaptación declarada y también con el uso original de los modelos.
 
-Hay un punto a su favor que no esperábamos. El intervalo del 80 % de Moirai, que sale de sus propios cuantiles, cubre
+Hay un punto a su favor que no esperaba. El intervalo del 80 % de Moirai, que sale de sus propios cuantiles, cubre
 el `81.3` % de los casos sin ninguna calibración. En las mismas ventanas con viento fuerte, Moirai subestima menos
 (`−0.86` m/s) que los modelos entrenados con error cuadrático (`−1.23` m/s el Transformer, la TCN y Ridge). Un modelo que pronostica una distribución y no solo la media
 sufre menos el sesgo de RQ3. Es una pista para el E3. Chronos, en cambio, da intervalos demasiado estrechos (cobertura
 de `54.2` %).
 
-No cambiamos la adaptación declarada después de ver la prueba, porque eso habría sido ajustar al conjunto de prueba.
+No cambié la adaptación declarada después de ver la prueba, porque eso habría sido ajustar al conjunto de prueba.
 La otra comparación posible, resumir la representación con el último estado en lugar del promedio, queda pendiente.
 
 ## Costo frente a beneficio
 
-Las fases de búsqueda costaron `44.6` horas de GPU entre el PC del equipo y Colab, más las corridas finales (13 modelos
+Las fases de búsqueda costaron `44.6` horas de GPU entre el PC y Colab, más las corridas finales (13 modelos
 × 4 orígenes × 10 semillas), y consumieron cerca de `285` de las 600 unidades de Colab. Ridge se entrena en segundos
 en una CPU, tiene unos cientos de parámetros y queda a menos de `0.01` m/s del mejor modelo. Para un uso operativo con
 estas entradas, el modelo lineal es la opción razonable; las redes solo se justifican si se les da información que un
@@ -138,7 +138,7 @@ modelo lineal no puede usar bien (relaciones espaciales no lineales, regímenes 
 
 **Validez de constructo.** El RMSE premia acercarse a la media y castiga poco la subestimación sistemática de los
 extremos; un modelo puede ganar en RMSE y ser peor justo en los vientos que más importan para la generación eólica. Por
-eso reportamos aparte el sesgo en vientos fuertes (RQ3) y la taxonomía de errores.
+eso reporto aparte el sesgo en vientos fuertes (RQ3) y la taxonomía de errores.
 
 **Validez externa.** Un solo panel (62 estaciones del IDEAM en el Caribe colombiano), con muchos datos faltantes y
 estaciones no sincronizadas; un solo año de prueba (2025) con cuatro orígenes. Los resultados pueden no trasladarse a
@@ -152,7 +152,7 @@ parques eólicos con anemómetros a la altura del buje ni a otros climas.
   tasa de falsos descubrimientos de Benjamini y Hochberg {cite}`benjamini1995` es para cribados con muchos contrastes,
   donde se aceptan algunos falsos positivos a cambio de potencia. Además, con la diferencia mínima detectable en
   `0.0045` m/s la potencia no era un problema, y cambiar a FDR no habría cambiado ninguna conclusión.
-- **Independencia.** Usamos la estación como unidad, pero las estaciones vecinas comparten clima, así que las 62 no
+- **Independencia.** Usé la estación como unidad, pero las estaciones vecinas comparten clima, así que las 62 no
   son del todo independientes y los p-valores de Wilcoxon pueden ser algo optimistas. Diebold–Mariano, el MCS con
   bootstrap por bloques y la prueba de fluctuación, que trabajan sobre la serie temporal, llegan a las mismas
   conclusiones.

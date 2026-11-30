@@ -2,7 +2,7 @@
 
 Los datos del panel principal son los mismos del E1 y el E2: el EDA completo está en el capítulo de análisis
 exploratorio del E1 y la ficha, la partición, la predictibilidad y la auditoría de fuga, en el capítulo de datos del
-E2. Aquí resumimos lo esencial, agregamos un análisis exploratorio específico del modelo original (la estructura de
+E2. Aquí resumí lo esencial, agregué un análisis exploratorio específico del modelo original (la estructura de
 análogos diarios) y la ficha de los tres conjuntos adicionales. La auditoría de fuga actualizada está en el capítulo de
 trazabilidad.
 
@@ -22,7 +22,7 @@ trazabilidad.
 
 PADRE-TCN usa como anclas la misma hora de los seis días anteriores. Esta decisión tiene que estar justificada por los
 datos: si el viento de mañana a esta hora no se pareciera más al de los días anteriores a esta hora que al de otras
-horas, las anclas no tendrían sentido. Lo medimos en el periodo de entrenamiento (2020–2024), sin tocar la prueba
+horas, las anclas no tendrían sentido. Lo medí en el periodo de entrenamiento (2020–2024), sin tocar la prueba
 (`src/eda_e3.py`).
 
 ```{figure} figuras/e3_acf_anclas.png
@@ -37,7 +37,7 @@ punteadas marcan los múltiplos de 24 h, que son las horas de las anclas diarias
 La {numref}`fig-acf-anclas` muestra un **ciclo diario muy marcado**: la autocorrelación cae casi a 0 a las 12 h
 (`−0.003` en la mediana) y vuelve a subir a `0.63` a las 24 h, `0.57` a las 48 h y alrededor de `0.50` hasta los 7
 días. Entre los picos, en las horas que no son múltiplos de 24, la correlación es nula o negativa. Es el ciclo de la
-brisa del Caribe, que ya habíamos encontrado en la descomposición STL del E1.
+brisa del Caribe, que ya había encontrado en la descomposición STL del E1.
 
 La comparación directa con el objetivo lo confirma: correlación de Pearson entre el objetivo v(t + 24) y el valor de
 cada ancla, en la mediana de las estaciones.

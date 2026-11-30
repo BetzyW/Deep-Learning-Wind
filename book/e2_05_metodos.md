@@ -21,7 +21,7 @@ resultados de prueba, y así se declaran:
 | 6 | 9-nov | Configuración de STGCN con subgrafo de 8 vecinas | El panel no es una red sincronizada |
 | 7 | 12-nov | Estudio de ablación de TCN (sin dilatación, sin residuales, sin covariables) | Análisis secundario, declarado después de ver la prueba |
 | 8 | 14-nov | Validación de la selección en los otros 3 orígenes de validación | Medir el efecto de elegir con un solo origen (enmienda 3) |
-| 9 | 9-nov (código), 17-nov (corrida) | Chronos y Moirai sin entrenar, con su propio decodificador | Separar el modelo de nuestra adaptación (RQ2) |
+| 9 | 9-nov (código), 17-nov (corrida) | Chronos y Moirai sin entrenar, con su propio decodificador | Separar el modelo de mi adaptación (RQ2) |
 
 ## Partición con origen móvil
 
@@ -66,18 +66,18 @@ de validación.
 
 La sección 14 del enunciado dice que, si el artículo define la arquitectura, se usa tal como está y la búsqueda no
 aplica a ese modelo. El nombre del modelo no basta para reclamar esa exención: hay que mostrar que el artículo define
-una arquitectura para un problema como el nuestro y que nuestra adaptación conserva su cuerpo. La clasificación quedó
+una arquitectura para un problema como el mío y que mi adaptación conserva su cuerpo. La clasificación quedó
 fijada en el preregistro antes de entrenar:
 
-| Modelo | Qué define el artículo | ¿Búsqueda? | Qué conservamos y qué adaptamos |
+| Modelo | Qué define el artículo | ¿Búsqueda? | Qué conservé y qué adapté |
 |---|---|---|---|
 | DLinear | Descomposición con media móvil de 25 y dos capas lineales de la ventana al horizonte | No | Se conserva todo; la salida es un solo paso (τ + 24) y la ventana es la común de 168 h |
 | Informer | D = 512, 8 cabezas, feed-forward 2 048, 2 capas de codificador con destilación, 1 de decodificador, ProbSparse con c = 5 | No | Se conservan la atención ProbSparse, la destilación y el decodificador generativo con sus tamaños; sin incrustación de calendario (el panel no la trae) y lotes procesados por trozos con el mismo gradiente (enmienda 5) |
 | PatchTST | Parches de 16 con paso 8, 3 capas, 16 cabezas, D = 128, feed-forward 256, RevIN e independencia de canal | No | Se conservan los parches, el codificador y RevIN con sus tamaños; ventana de 168 h en lugar de 336 y un ajuste afín de 2 parámetros a la salida (enmienda 4) |
 | STGCN | 2 bloques ST-Conv (Kt = 3, Chebyshev con Ks = 3), canales (64, 16, 64) | No | Se conservan los bloques y los canales; el grafo es la estación y sus 8 vecinas, porque el panel no es una red sincronizada (enmienda 6) |
-| Chronos, Moirai | Modelo base preentrenado con pesos públicos | Solo el cabezal | El modelo base se usa congelado, sin cambios; el cabezal denso que agregamos no está definido en el artículo y pasa por la búsqueda (sección 14.2) |
+| Chronos, Moirai | Modelo base preentrenado con pesos públicos | Solo el cabezal | El modelo base se usa congelado, sin cambios; el cabezal denso que agregué no está definido en el artículo y pasa por la búsqueda (sección 14.2) |
 | Transformer | Codificador–decodificador de 6 + 6 capas con D = 512, diseñado para traducción | Sí | El artículo no define una arquitectura para pronóstico de series; solo se toma el bloque de atención |
-| GRU | La unidad recurrente, dentro de un codificador–decodificador de traducción | Sí | Define la celda, no una red para nuestro problema |
+| GRU | La unidad recurrente, dentro de un codificador–decodificador de traducción | Sí | Define la celda, no una red para mi problema |
 | TCN | El bloque residual de convoluciones causales dilatadas; la profundidad y los canales cambian según la tarea | Sí | Se conserva el bloque; los anchos se buscan |
 | KAN | La capa de funciones B-spline aprendibles; la forma de la red se elige para cada problema | Sí | No evalúa series de tiempo; se conserva la capa y se buscan los anchos |
 | MLP, LSTM, CNN 1D | Modelos base del E1, sin artículo que fije la arquitectura | Sí | Diseño propio |
@@ -102,14 +102,14 @@ se pierde: la mejor arquitectura de la muestra quedó a **0.001 m/s** (MLP) y **
 esperable con una muestra del 20 % y muestra que el ranking dentro del cribado es ruidoso; por eso la fase 2 confirma
 con 5 semillas (`resultados/e2/sensibilidad_muestra.json`).
 
-**Origen móvil en el ajuste: lo que hicimos y lo que no.** El enunciado pide usar el origen móvil también para elegir
-hiperparámetros. Lo cumplimos en la evaluación: cada modelo se reentrena y se evalúa en los cuatro orígenes de prueba.
-En la selección no lo cumplimos del todo. El ajuste previo, la fase 1 y la fase 2 usan solo el último origen de
+**Origen móvil en el ajuste: lo que hice y lo que no.** El enunciado pide usar el origen móvil también para elegir
+hiperparámetros. Lo cumplí en la evaluación: cada modelo se reentrena y se evalúa en los cuatro orígenes de prueba.
+En la selección no lo cumplí del todo. El ajuste previo, la fase 1 y la fase 2 usan solo el último origen de
 validación (2024-10-01). El preregistro original pedía los cuatro orígenes en la fase 2, y la enmienda 3 lo redujo a
 uno por el presupuesto de cómputo (de 420 a 55 entrenamientos por modelo). La consecuencia es que la configuración
-elegida es la mejor para el cuarto trimestre de 2024, no un promedio sobre las estaciones del año. Lo declaramos como
-desviación del enunciado y medimos su efecto después (enmienda 8). En los 9 modelos con selección de arquitectura
-volvimos a entrenar tres finalistas en los otros tres orígenes de validación (2024-01, 2024-04 y 2024-07), con
+elegida es la mejor para el cuarto trimestre de 2024, no un promedio sobre las estaciones del año. Lo declaro como
+desviación del enunciado y medí su efecto después (enmienda 8). En los 9 modelos con selección de arquitectura
+volví a entrenar tres finalistas en los otros tres orígenes de validación (2024-01, 2024-04 y 2024-07), con
 2 semillas: la **elegida**, la **mejor** de la fase 2 y la **peor** de los 10 finalistas. Las tres se fijaron por regla
 antes de correr. La elección con un solo origen se sostiene si, en la media de los 4 orígenes, la elegida queda a
 δ = 0.02 m/s o menos de la mejor de las tres. Los resultados están en el capítulo de resultados.
@@ -143,9 +143,9 @@ El cómputo se planificó con un presupuesto fijo, que también debía alcanzar 
 
 | Recurso | Uso |
 |---|---|
-| PC del equipo: NVIDIA RTX 4060 Ti (8 GB) | Solo de noche y en horarios disponibles; fase 1 de MLP, CNN, GRU, LSTM y parte de la TCN |
+| PC: NVIDIA RTX 4060 Ti (8 GB) | Solo de noche y en horarios disponibles; fase 1 de MLP, CNN, GRU, LSTM y parte de la TCN |
 | Google Colab Pro+: NVIDIA A100 (40 GB) | 600 unidades de cómputo por un mes, sin posibilidad de comprar más; ≈ 6.7 unidades por hora de A100 |
-| Google Colab Pro+: NVIDIA L4 (24 GB) | La asigna Colab cuando no hay A100 libre; la usamos para la validación con origen móvil de GRU, LSTM, Chronos y Moirai y para Moirai sin entrenar |
+| Google Colab Pro+: NVIDIA L4 (24 GB) | La asigna Colab cuando no hay A100 libre; la usé para la validación con origen móvil de GRU, LSTM, Chronos y Moirai y para Moirai sin entrenar |
 
 Cada resultado guarda el equipo y la GPU que lo produjo (`resultados/e2/busqueda/hardware.jsonl`). El presupuesto de
 cada modelo se mide en arquitecturas, épocas y semillas, no en horas, de modo que no depende del equipo; los tiempos de

@@ -5,7 +5,7 @@
 * **Contenedor.** El `Dockerfile` de la raíz arma un entorno en CPU (Python 3.11, torch 2.14.1 sin CUDA y las
   versiones exactas de `requirements.txt` y `book/requirements.txt`). Por defecto corre las pruebas unitarias y
   construye el libro: `docker build -t viento-dl .` y `docker run --rm viento-dl`. Con los datos y las predicciones
-  montados como volúmenes corre también el análisis estadístico. *No pudimos construir la imagen en el equipo del
+  montados como volúmenes corre también el análisis estadístico. *No pude construir la imagen en el equipo del
   proyecto, que no tiene Docker; la construcción y la reproducción en el contenedor las verifican los evaluadores (ver la lista de abajo).*
 * **Integración continua.** `.github/workflows/pruebas.yml` corre `pytest` en cada push, con torch en CPU. Las pruebas
   usan paneles sintéticos; la del panel real se omite si los datos no están.

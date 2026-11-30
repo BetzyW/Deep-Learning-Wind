@@ -107,7 +107,7 @@ estandarización con el entrenamiento, DLinear compartido entre canales con medi
 | | MSE | MAE |
 |---|---|---|
 | Reportado por el artículo (tabla 2) | 0.375 | 0.399 |
-| Nuestra réplica (5 semillas) | 0.379 (IC 95 % [0.370, 0.389]) | 0.402 |
+| Mi réplica (5 semillas) | 0.379 (IC 95 % [0.370, 0.389]) | 0.402 |
 
 El criterio de éxito, fijado en el preregistro, era que el MSE reportado cayera dentro del IC 95 % de 5 réplicas o
 que la diferencia fuera menor que 0.01. **Se cumple por ambos lados**: 0.375 está dentro del intervalo y la diferencia

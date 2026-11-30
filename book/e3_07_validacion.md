@@ -1,7 +1,7 @@
 # Protocolo y validación estadística
 
 Este capítulo responde la pregunta central del E3: ¿PADRE-TCN supera a la familia de contrastes (condición R3)? Si no
-la supera, ¿se sostiene el hallazgo alternativo? Seguimos la sección 8 del enunciado: el estándar y el protocolo
+la supera, ¿se sostiene el hallazgo alternativo? Seguí la sección 8 del enunciado: el estándar y el protocolo
 pre-registrados, la equidad de la comparación, la familia de contrastes, la potencia, los supuestos y las pruebas, los
 resultados de las hipótesis confirmatorias y las pruebas de ajuste y sobreajuste del modelo. Todos los números salen
 de las predicciones de prueba de 2025 (4 orígenes trimestrales, 62 estaciones, 10 semillas por modelo) y las tablas se
@@ -33,7 +33,7 @@ la corrección de DLinear en esos conjuntos son del 23 de noviembre, anteriores 
 
 ## Equidad de la comparación
 
-* **Mismo presupuesto de ajuste.** Medimos el presupuesto en número de configuraciones. Todos los modelos entrenables,
+* **Mismo presupuesto de ajuste.** Medí el presupuesto en número de configuraciones. Todos los modelos entrenables,
   incluido PADRE-TCN, probaron la misma lista de 20 configuraciones de (tasa de aprendizaje, decaimiento, lote),
   generada con la semilla 7, en el mismo origen de validación (2024-10) y con las mismas reglas: 10 % de las ventanas,
   20 épocas y paciencia 3. Las corridas finales usan en todos los casos un máximo de 50 épocas y paciencia 5, con la
@@ -71,12 +71,12 @@ aparte, cada una con su propio Holm.
 
 **Antes de las corridas (protocolo, sección 9).** Con la fórmula del enunciado,
 R ≈ (z₁₋α′/₂ + z₁₋β)² σ_d² / δ², con α′ = 0.05/12 (Bonferroni, más conservador que Holm) y potencia 0.90, el factor
-es (2.865 + 1.282)² = `17.2`. Tomamos σ_d de la dispersión entre semillas de las corridas finales del E2, suponiendo
+es (2.865 + 1.282)² = `17.2`. Tomé σ_d de la dispersión entre semillas de las corridas finales del E2, suponiendo
 que PADRE-TCN varía como la TCN. En el peor caso (frente a Chronos, σ_d = `0.0086` m/s) bastaban unas 3 semillas para
 detectar una diferencia igual a δ. Con 10 semillas, la diferencia mínima detectable era de `0.011` m/s en el peor caso
 y de `0.005` m/s en el típico, ambas menores que δ. No hizo falta aumentar las semillas.
 
-**Después de las corridas.** Recalculamos σ_d con las diferencias reales por semilla (media de los 4 orígenes) entre
+**Después de las corridas.** Recalculé σ_d con las diferencias reales por semilla (media de los 4 orígenes) entre
 PADRE-TCN y cada rival:
 
 ```{include} tablas/e3_potencia.md
@@ -91,12 +91,12 @@ que el diseño podía detectar.
 
 ## Pruebas y supuestos
 
-El panel es de **series de tiempo** (familia F2 del cuadro 4), así que usamos tres pruebas por contraste: Wilcoxon de
+El panel es de **series de tiempo** (familia F2 del cuadro 4), así que usé tres pruebas por contraste: Wilcoxon de
 rangos con signo sobre la diferencia de RMSE por estación, Diebold–Mariano con la corrección HLN sobre la serie horaria
 de pérdida cuadrática {cite}`diebold1995,harvey1997` y bootstrap estacionario pareado de la diferencia de pérdida media
 {cite}`politis1994`. Cada prueba se ajusta con Holm sobre los 12 contrastes {cite}`holm1979`, y la decisión de cada
-contraste usa el **máximo** de los tres p ajustados: todas deben rechazar. Como procedimiento global usamos el Model
-Confidence Set al 90 %. Para la robustez (condición 6) repetimos con un t pareado sobre las semillas, con y sin la
+contraste usa el **máximo** de los tres p ajustados: todas deben rechazar. Como procedimiento global usé el Model
+Confidence Set al 90 %. Para la robustez (condición 6) repetí con un t pareado sobre las semillas, con y sin la
 corrección de Nadeau–Bengio {cite}`nadeau2003`, y con un bootstrap por bloques fijos de una semana.
 
 ```{include} tablas/e3_pruebas.md
@@ -132,7 +132,7 @@ los 12 contrastes. En dos de ellos, Chronos y Moirai sin ajuste fino de su model
 (`0.17` y `0.32` m/s, con efectos pequeño y mediano). En el tercero, el **Transformer es significativamente mejor que
 PADRE-TCN**, pero solo por `0.005` m/s, cuatro veces menos que δ y con un efecto despreciable (δ de Cliff `+0.011`).
 Frente a los otros 9 rivales, ninguna diferencia es significativa con las tres pruebas, y todas son menores que
-`0.006` m/s. Todos los modelos entrenados quedan en una franja de `0.011` m/s, la misma que encontramos en el E2: con
+`0.006` m/s. Todos los modelos entrenados quedan en una franja de `0.011` m/s, la misma que encontré en el E2: con
 estas entradas, el techo de desempeño no deja margen para que un mecanismo nuevo gane por δ.
 
 El Model Confidence Set al 90 % confirma la lectura con un procedimiento global: PADRE-TCN queda dentro del conjunto de
@@ -150,13 +150,13 @@ que δ. La equivalencia con la TCN se prueba formalmente en H2b.
 
 ### Sensibilidad de la conclusión de H1
 
-Revisamos si la conclusión cambia al cambiar la prueba, la métrica o las semillas:
+Revisé si la conclusión cambia al cambiar la prueba, la métrica o las semillas:
 
 * **Prueba alternativa.** El t pareado sobre las semillas (con y sin Nadeau–Bengio) y el bootstrap por bloques de una
   semana llevan a la misma decisión que las tres pruebas del protocolo (tabla de pruebas, arriba).
 * **Subconjunto de semillas.** Con las 6 semillas declaradas en el E2 en lugar de las 10, el orden de los cuatro
   primeros modelos no cambia (capítulo de correcciones).
-* **Métrica secundaria (MAE).** Repetimos H1 con el MAE por estación (Wilcoxon pareado sobre las 62 estaciones, Holm
+* **Métrica secundaria (MAE).** Repetí H1 con el MAE por estación (Wilcoxon pareado sobre las 62 estaciones, Holm
   sobre los 12 contrastes; `src/calibracion_e3.py`, análisis posterior a la confirmación):
 
 ```{include} tablas/e3_sensibilidad_mae.md
@@ -213,7 +213,7 @@ intervalos mejores que los de todos los rivales sin perder precisión puntual.
 
 ## Ajuste y sobreajuste del modelo (condición 5)
 
-Repetimos para PADRE-TCN los diagnósticos de las Tablas A y B del E2 (ruta F2a), con la TCN como referencia. Los
+Repetí para PADRE-TCN los diagnósticos de las Tablas A y B del E2 (ruta F2a), con la TCN como referencia. Los
 residuos son los del pronóstico medio de las 10 semillas.
 
 ```{include} tablas/e3_adecuacion.md
@@ -228,7 +228,7 @@ al 5 %.*
   `0.748`, y su RMSE de parada es `0.025` m/s mayor que el de entrenamiento. **La regla absoluta del protocolo
   (|brecha| < δ) no se cumple.** Con el criterio relativo del E2 (gap_ratio < 0.15) sí se cumple, con una mediana de
   `0.023`, menor que la de la TCN (`0.034`). La regla del protocolo es la que cuenta para R3, así que la condición 5
-  falla. Lo reportamos tal cual, junto con la lectura de que el sobreajuste es pequeño: el RMSE de prueba (`0.724`) no
+  falla. Lo reporto tal cual, junto con la lectura de que el sobreajuste es pequeño: el RMSE de prueba (`0.724`) no
   es peor que el de validación (`0.749`).
 * **Calibración del pronóstico puntual.** Mincer–Zarnowitz no rechaza a = 0 y b = 1 en el agregado (p = `0.92`;
   b = `1.002`), mejor que la TCN (p = `0.17`). Por estación rechaza en el 56 % de las estaciones, frente al 44 % de la
@@ -255,6 +255,6 @@ predice igual que los mejores modelos (equivalente a la TCN dentro de δ) y adem
 intervalos de predicción al 90 % un 5 % mejores que los de cualquier modelo de la familia con el mismo método. La
 mejora viene del mecanismo propio, la dispersión entre anclas, como muestra la ablación. La conclusión no cambia con
 las pruebas alternativas (condición 6). La causa probable de que no haya superioridad en RMSE no es la potencia ni la
-varianza entre semillas: es el techo de desempeño que ya medimos en el E2. Con las mismas cuatro variables de entrada,
+varianza entre semillas: es el techo de desempeño que ya medí en el E2. Con las mismas cuatro variables de entrada,
 todos los modelos entrenados extraen prácticamente la misma información, y la diferencia restante es menor que la que
 importa en la práctica.

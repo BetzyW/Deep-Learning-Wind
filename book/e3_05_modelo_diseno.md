@@ -1,18 +1,18 @@
 # Modelo original: diseño
 
 Este capítulo presenta el modelo original del E3, **PADRE-TCN**: una regresión por diferencias con anclas diarias
-causales. Seguimos el orden de la sección 7 del enunciado: la limitación que motiva el modelo, la fuente del mecanismo
+causales. Seguí el orden de la sección 7 del enunciado: la limitación que motiva el modelo, la fuente del mecanismo
 y por qué se puede transferir, la hipótesis con sus predicciones, la formulación matemática, el pseudocódigo, la
 demostración de dos propiedades con su verificación numérica, la complejidad y la bitácora de diseño. La
 implementación, las pruebas unitarias, la ablación y la interpretabilidad van en el capítulo siguiente.
 
 ## Limitación identificada
 
-En el E2 encontramos dos cosas que comparten todos los modelos del benchmark.
+En el E2 encontré dos cosas que comparten todos los modelos del benchmark.
 
 1. **Subestiman los vientos fuertes.** Con velocidad observada ≥ 6 m/s, el sesgo fue negativo en todos los modelos y en
    todas las estaciones, de `−1.15` a `−1.28` m/s (RQ3 del E2). El paper guía (DLinear) reporta la misma limitación, y
-   nosotros la vimos también en la persistencia. La causa es la pérdida cuadrática: el modelo aprende la media
+   yo la vi también en la persistencia. La causa es la pérdida cuadrática: el modelo aprende la media
    condicional, que queda por debajo cuando el valor observado es extremo.
 2. **Usan sobre todo el nivel actual y la misma hora de días anteriores.** Los gradientes integrados del E2 mostraron
    que la atribución se concentra en la última hora y en las horas τ − 24 j de la ventana. Los modelos ya "miran" esos
@@ -23,7 +23,7 @@ días anteriores), en vez de predecir el valor absoluto. Una diferencia entre do
 y no de la media, y su dispersión entre casos da una medida natural de la incertidumbre.
 
 **Lo que no se cumplió.** En la partición de desarrollo, ninguna variante del mecanismo redujo el sesgo con viento
-fuerte (tabla de la bitácora, más abajo). Por eso, **antes del tag del protocolo**, reformulamos el hallazgo alternativo
+fuerte (tabla de la bitácora, más abajo). Por eso, **antes del tag del protocolo**, reformulé el hallazgo alternativo
 sobre la calibración de los intervalos, que sí mejoró en desarrollo. El cambio quedó declarado en
 `experiments/estandar.md`. La limitación del sesgo se sigue reportando, sin pretender mejora.
 
@@ -246,7 +246,7 @@ Salida:   ŷ y el intervalo [ŷ − q(s + ε), ŷ + q(s + ε)]
 
 ## Propiedades demostradas
 
-Elegimos dos propiedades del tipo "invarianza o equivariancia" del cuadro 3 del enunciado: la antisimetría de la
+Elegí dos propiedades del tipo "invarianza o equivariancia" del cuadro 3 del enunciado: la antisimetría de la
 diferencia ante el intercambio de sus argumentos y la acotación del pronóstico por las anclas.
 
 ```{prf:proposition} Antisimetría exacta
@@ -297,7 +297,7 @@ siguió igual que el de la TCN.
 ### Verificación numérica
 
 Las pruebas unitarias verifican las dos proposiciones con pesos aleatorios en float64 (antisimetría hasta `1e-12` en
-1 000 pares y `gradcheck` de la diferencia; `tests/test_original_model.py`). Además las verificamos sobre el modelo
+1 000 pares y `gradcheck` de la diferencia; `tests/test_original_model.py`). Además las verifiqué sobre el modelo
 V6 **entrenado** (semilla 1000, origen 2025-10-01) y 20 000 ventanas reales de prueba, con las representaciones
 reales de la consulta y de las anclas (`src/verificar_propiedades.py`):
 
@@ -334,7 +334,7 @@ cuesta prácticamente lo mismo que la TCN del E2: `33.0` frente a `32.9` MFLOPs 
 el de la red), M2 reduce el costo a una sola pasada del codificador.
 
 La predicción es que, con los anchos fijos, los FLOPs y el tiempo crecen linealmente con L y los parámetros no
-cambian; y que, con L fija y un ancho c en todos los bloques, los FLOPs y los parámetros crecen como c². Lo medimos en
+cambian; y que, con L fija y un ancho c en todos los bloques, los FLOPs y los parámetros crecen como c². Lo medí en
 la CPU del PC (4 hilos, lote 1 024; `src/complejidad_padre.py`):
 
 ```{include} tablas/e3_complejidad.md
@@ -362,7 +362,7 @@ ventanas por origen. La correlación no aplica a V0 ni a V3, que no tienen dispe
 
 * **Ronda 1 (20 y 21 de noviembre).** Ninguna variante mejoró el RMSE de la TCN; todas quedaron a menos de `0.009`
   m/s, del orden de la variación entre semillas (DE ≈ `0.004` m/s en el E2). Era lo que anticipaba el techo de
-  desempeño medido en el E2. Como la hipótesis del mecanismo no era sobre el RMSE medio, repetimos las mismas 6
+  desempeño medido en el E2. Como la hipótesis del mecanismo no era sobre el RMSE medio, repetí las mismas 6
   variantes guardando las predicciones (ronda 2). Las repeticiones no suman variantes, y sus 21 RMSE salieron idénticos
   a los de la ronda 1: el entrenamiento es reproducible.
 * **Ronda 2 (21 y 22 de noviembre).** El sesgo con viento fuerte siguió en unos −2 m/s en todas las variantes, así que

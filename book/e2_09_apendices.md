@@ -8,14 +8,14 @@ mano.
 
 ## Ficha de ruta metodológica
 
-**Tipo de problema:** F2a, series de tiempo (sección 7.4 del enunciado). Pronosticamos la velocidad media horaria del
+**Tipo de problema:** F2a, series de tiempo (sección 7.4 del enunciado). Pronostico la velocidad media horaria del
 viento 24 h adelante en un panel de 62 estaciones. El pronóstico puntual es el principal y el probabilístico (los
 intervalos) es secundario. La métrica primaria declarada es el RMSE por estación; el MASE frente a la persistencia y
 el MAE se reportan como secundarias.
 
 ### Pasos de la ruta F2a
 
-| Paso | Qué pide | Qué hicimos | Dónde |
+| Paso | Qué pide | Qué hice | Dónde |
 |---|---|---|---|
 | S1 | Horizonte, frecuencia, estrategia y covariables futuras | h = 24 h, frecuencia horaria, estrategia directa, sin covariables futuras (solo el pasado de velocidad, dirección y temperatura) | `configs/e2.json`, preregistro §1 y §3 |
 | S2 | EDA temporal | Estacionariedad (ADF y KPSS), estacionalidad diaria, autocorrelación hasta 168 h, ARCH, quiebres de nivel (Pettitt) y predictibilidad intrínseca | Capítulo 2 del E1, capítulo de datos del E2 |
@@ -37,13 +37,13 @@ política de reentrenamiento es la misma para todos: se reentrena en cada origen
 |---|---|---|---|
 | Comparación contra el pronóstico ingenuo (alternativa a la permutación por bloques que admite el enunciado) | El modelo no mejora a la persistencia | Familia F2 con Holm: 12 de los 13 modelos mejoran a la persistencia; los 11 entrenados desde cero entre `0.14` y `0.16` m/s por estación y Chronos con cabezal `0.03` | Los modelos capturan relación. Moirai con cabezal no la mejora (en promedio es `0.12` m/s peor, p = `0.186`) |
 | Mincer–Zarnowitz con errores HAC | a = 0 y b = 1 | Transformer b = `1.000` (p = `0.608`), TCN `1.006` (p = `0.222`); se rechaza en 8 de los 13 modelos y en Ridge, con b entre `0.99` y `1.03` en los entrenados desde cero | Sesgos pequeños; los preentrenados con cabezal tienen b ≈ `1.15` |
-| Residuos de serie de tiempo: Ljung–Box, ARCH-LM y BDS | Sin autocorrelación, sin ARCH, residuos i.i.d. | Se rechazan en el 98–100 % de las estaciones para los tres mejores y Ridge | Queda estructura temporal y de volatilidad sin capturar; por eso usamos IC por bootstrap y DM con HAC |
+| Residuos de serie de tiempo: Ljung–Box, ARCH-LM y BDS | Sin autocorrelación, sin ARCH, residuos i.i.d. | Se rechazan en el 98–100 % de las estaciones para los tres mejores y Ridge | Queda estructura temporal y de volatilidad sin capturar; por eso usé IC por bootstrap y DM con HAC |
 | Normalidad de residuos (Jarque–Bera) | Residuos normales | Se rechaza en el 92 % de las estaciones | Inferencia no paramétrica (Wilcoxon) y bootstrap |
 | PIT y cobertura de los intervalos | PIT uniforme; cobertura = nominal | PIT: KS con p < `0.001`. Cobertura del 80 %: `76.6`–`76.9` % (conformal) y `81.3` % en Moirai sin entrenar | Intervalos algo estrechos y peores con viento alto |
 
 ### Tabla B: ausencia de sobreajuste
 
-**Brecha entrenamiento–validación con margen.** En cada corrida final calculamos el gap_ratio del curso,
+**Brecha entrenamiento–validación con margen.** En cada corrida final calculé el gap_ratio del curso,
 g = |RMSE de entrenamiento − RMSE de parada| / RMSE de parada, con el umbral δg = 0.15 del curso. La prueba es un
 Wilcoxon unilateral con H0: mediana(g) ≥ 0.15, sobre 24 corridas por modelo (6 semillas × 4 orígenes), con Holm
 entre los 13 modelos. En la misma tabla va la **sensibilidad a la semilla**: el coeficiente de variación del RMSE de
@@ -83,7 +83,7 @@ tiempo: el estadístico máximo es `5.34` y `7.46`, por encima del valor crític
 | TOST con ±δ (RQ2) | Chronos y Moirai no son equivalentes al mejor desde cero, ni con cabezal ni sin entrenar | Capítulo de resultados, RQ2 |
 | Benjamini–Hochberg como sensibilidad de Holm | En F1, BH declara 11 diferencias significativas frente a 9 con Holm: se suman CNN y DLinear, ambos **peores** que Ridge. En F2 no cambia nada. Ninguna conclusión cambia | `ruta_evidencias.json` |
 
-**Pruebas de las tablas que no aplicamos, y por qué.** No aplicamos las de clasificación (McNemar, DeLong, Hosmer–
+**Pruebas de las tablas que no apliqué, y por qué.** No apliqué las de clasificación (McNemar, DeLong, Hosmer–
 Lemeshow), porque no corresponden a un pronóstico continuo. Tampoco el t con la corrección de Nadeau–Bengio ni el 5×2
 cv, que suponen particiones aleatorias, prohibidas en series de tiempo. El optimismo por bootstrap y la validación
 anidada exigen reentrenar cientos de veces, más allá del presupuesto declarado; la comparación validación–prueba de
@@ -159,7 +159,7 @@ Cada ejecución queda guardada con su configuración, semilla y resultado:
 1.17.1, statsmodels 0.15.0 y scikit-learn 1.9.1 (`requirements.txt`). Chronos y Moirai usan `chronos-forecasting` y
 `uni2ts` en sesiones aparte de Colab.
 
-**Hardware.** PC del equipo con una NVIDIA RTX 4060 Ti de 8 GB, y Colab Pro+ con una NVIDIA A100 de 40 GB o una L4 de
+**Hardware.** PC con una NVIDIA RTX 4060 Ti de 8 GB, y Colab Pro+ con una NVIDIA A100 de 40 GB o una L4 de
 24 GB. El equipo de cada etapa queda registrado.
 
 **Determinismo.** Cada corrida fija su semilla en Python, numpy y torch, con cuDNN determinista y sin `benchmark`.
@@ -167,7 +167,7 @@ Las diferencias que quedan entre equipos vienen de operaciones de la GPU y son d
 independiente y validación con origen móvil).
 
 **Un solo comando.** `python reproducir_e2.py` regenera todo el análisis, las tablas, las figuras y el libro a partir
-de las predicciones guardadas. Lo probamos el 18 de noviembre: tardó unos 6 minutos en CPU y reprodujo todos los
+de las predicciones guardadas. Lo probé el 18 de noviembre: tardó unos 6 minutos en CPU y reprodujo todos los
 archivos de resultados sin cambios, salvo las latencias, que son mediciones de tiempo. `python reproducir_e2.py --todo` además reentrena todo desde los datos, en el orden en
 que se hizo. Ese modo incluye los dos pasos que se corren en Colab y se reanuda donde quedó. Con `--listar` se ven los
 pasos sin correr nada.

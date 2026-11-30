@@ -1,13 +1,13 @@
 # Modelo original: implementación
 
-El capítulo anterior presentó el diseño de PADRE-TCN. Este muestra cómo lo programamos y cómo lo comprobamos: el código
+El capítulo anterior presentó el diseño de PADRE-TCN. Este muestra cómo lo programé y cómo lo comprobé: el código
 comentado, la correspondencia entre cada modificación algorítmica y su línea de código, las pruebas unitarias, la
 ablación con las mismas pruebas estadísticas del capítulo de validación y la interpretabilidad comparada con la del
 mejor benchmark.
 
 ## Código
 
-El módulo es `src/original_model.py`. Lo escribimos desde las ecuaciones del capítulo de diseño, sin código de
+El módulo es `src/original_model.py`. Lo escribí desde las ecuaciones del capítulo de diseño, sin código de
 terceros: solo usa capas primitivas de PyTorch (lineales y convolucionales) y la TCN propia del E2, de la que toma los
 tres bloques causales como codificador. Las fuentes del mecanismo están citadas en la cabecera del módulo.
 
@@ -53,7 +53,7 @@ junto con K, permiten construir cada variante de la ablación con el mismo códi
 Además, la exportación del modelo entrenado (capítulo de benchmarks) repitió la prueba de ida y vuelta con las 84 998
 ventanas reales de un origen: la diferencia máxima entre ONNX y PyTorch fue de `2.4e-6` m/s.
 
-**Reproducibilidad en la práctica.** Para la interpretabilidad reentrenamos PADRE-TCN con las semillas 1001 y 1002 en
+**Reproducibilidad en la práctica.** Para la interpretabilidad reentrené PADRE-TCN con las semillas 1001 y 1002 en
 el origen 2025-10-01, tres días después de las corridas confirmatorias. Las predicciones coincidieron exactamente con
 las guardadas (diferencia máxima `0`), igual que en la bitácora de diseño, donde la segunda ronda reprodujo los 21 RMSE
 de la primera.
@@ -89,17 +89,17 @@ congelado.*
   diferencia se puede atribuir al tamaño.
 
 **Lo que la ablación no cubre.** El enunciado sugiere además agregar cada componente por separado al modelo base y,
-si se sospechan interacciones, un diseño factorial fraccionado. No los corrimos: cada variante cuesta 40 corridas y el
+si se sospechan interacciones, un diseño factorial fraccionado. No los corrí: cada variante cuesta 40 corridas y el
 presupuesto se priorizó para los conjuntos adicionales. El modelo base sin ningún componente propio sí está en la
 comparación: es la TCN del E2, equivalente a PADRE-TCN en RMSE (TOST, capítulo de validación) y con un Winkler
 `0.172` m/s peor. Como ningún componente del pronóstico puntual tuvo efecto por separado, no hay indicios de una
-interacción que cambie la conclusión, pero tampoco la descartamos formalmente. La ablación apoya que la dispersión
+interacción que cambie la conclusión, pero tampoco la descarté formalmente. La ablación apoya que la dispersión
 contribuye; el *porqué* lo sustenta la predicción secundaria 1 (la dispersión se correlaciona con el error, ρ =
 `0.43`).
 
 ## Interpretabilidad
 
-Aplicamos al modelo original la misma técnica que a los benchmarks en el E2: **gradientes integrados** con línea base
+Apliqué al modelo original la misma técnica que a los benchmarks en el E2: **gradientes integrados** con línea base
 0 (la media del escalado) y 32 pasos, sobre las mismas 2 000 ventanas de prueba del origen 2025-10-01 (elegidas con la
 semilla 0) y con las semillas 1000, 1001 y 1002 (`src/interpretabilidad_padre.py`). Así, la comparación con el
 Transformer (el mejor benchmark por RMSE) y con la TCN (su base) es directa. La **fidelidad** se mide borrando el 10 %
@@ -117,12 +117,12 @@ y `0.76` m/s, de 7 a 8 veces más que borrar horas al azar, igual que en los ben
 
 **Coherencia con el dominio y con el mecanismo.** Las 8 horas más importantes de PADRE-TCN son la hora de emisión, las
 de la misma hora de los 6 días anteriores (τ − 24, …, τ − 144) y τ − 4. Es el ciclo diario de la brisa, el patrón
-dominante en el Caribe que ya encontramos en el E2. La diferencia está en cuánto se concentra la atribución: el `42` %
+dominante en el Caribe que ya encontré en el E2. La diferencia está en cuánto se concentra la atribución: el `42` %
 cae exactamente en las 7 horas ancla, frente al `33` % del Transformer y el `25` % de la TCN. El mecanismo hace explícito
 lo que los demás modelos aprenden de forma implícita: el pronóstico se construye desde los días análogos. La velocidad
 pesa el `59` %, y la dirección y la temperatura el resto, una proporción parecida a la de los benchmarks.
 
-**¿Revela atajos?** No encontramos ninguno. El perfil horario de PADRE-TCN se parece mucho al de la TCN (Spearman
+**¿Revela atajos?** No encontré ninguno. El perfil horario de PADRE-TCN se parece mucho al de la TCN (Spearman
 `0.91`), de la que hereda el codificador, y poco al del Transformer (`0.28`). Esa diferencia no viene de PADRE: el
 Transformer pone un `2.5` % de su atribución en la hora más antigua de la ventana (τ − 167), que no tiene relación con
 el ciclo diario y es probablemente un efecto de su codificación posicional. PADRE-TCN no tiene ese pico.
@@ -134,7 +134,7 @@ horas importan, así que cada semilla aprende un perfil parecido.
 ### Interpretabilidad propia del mecanismo: el peso de cada día
 
 PADRE-TCN tiene además una explicación intrínseca que los benchmarks no tienen: los pesos wⱼ dicen cuánto pesa cada
-día análogo en cada pronóstico. Los medimos en las 84 998 ventanas de prueba del origen 2025-10-01, con las tres
+día análogo en cada pronóstico. Los medí en las 84 998 ventanas de prueba del origen 2025-10-01, con las tres
 semillas.
 
 ```{include} tablas/e3_anclas.md
