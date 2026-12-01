@@ -175,6 +175,24 @@ con ε = 0.1 veces la media de s en la calibración. Si q₀.₉ es el cuantil �
 mismo método con s = std24, es decir, sin la dispersión entre anclas. Los intervalos se comparan con el interval score
 de Winkler {cite}`gneiting2007`, que suma el ancho y una penalización de 2/α por cada unidad fuera del intervalo.
 
+### Un ejemplo
+
+```{figure} figuras/e3_ejemplo_anclas.png
+:width: 100%
+:name: fig-ejemplo-anclas
+
+Ejemplo con el modelo entrenado (semilla 1000, origen 2025-10): Sabanalarga (Atlántico), pronóstico emitido el
+14-nov-2025 a las 15:00 para el día siguiente a la misma hora. Izquierda: el ancla j es la situación del día j a las
+15:00 (punto verde), cuyo viento 24 h después ya se conoce (yⱼ, punto naranja). Derecha: a cada yⱼ el modelo le suma la
+corrección D(q, aⱼ) y obtiene una propuesta ŷⱼ con su peso wⱼ; el promedio ponderado da 4.33 m/s, y la dispersión de las
+propuestas, el intervalo al 90 % [2.84, 5.83]. El viento observado fue 4.15 m/s.
+```
+
+Un **ancla** es, entonces, un día pasado a la misma hora del que ya se sabe qué viento hubo 24 horas después: el ancla
+1 es ayer a las 15:00 y su valor conocido es el viento de hoy a las 15:00 (5.35 m/s, que es justo la persistencia). En
+este ejemplo las seis propuestas van de 3.08 a 5.71 m/s; como no coinciden, la dispersión es alta y el intervalo es
+ancho. El pronóstico queda entre la menor y la mayor propuesta, como garantiza la Proposición 2.
+
 ### Pérdida y entrenamiento (M5)
 
 ```{math}

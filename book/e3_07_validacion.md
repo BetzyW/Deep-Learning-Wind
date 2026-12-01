@@ -67,6 +67,29 @@ todos" es una prueba de unión-intersección: se acepta solo si se rechazan los 
 líneas base triviales se reportan, pero no entran en la familia. La ablación y los conjuntos adicionales son familias
 aparte, cada una con su propio Holm.
 
+## Hipótesis formales
+
+Las hipótesis de investigación del capítulo de diseño (H1, H2a y H2b) y las demás comparaciones del E3 se traducen en
+hipótesis estadísticas con su prueba y su regla de decisión. Notación: para cada rival r, Δ_r = RMSE(PADRE) − RMSE(r)
+y Δ^W_r = Winkler(PADRE) − Winkler(r) (negativo favorece a PADRE-TCN); δ = `0.02` m/s; α = 0.05 salvo que se indique
+otra cosa. Las pruebas de diferencia son bilaterales: un rechazo puede favorecer a cualquiera de los dos modelos, y el
+signo de la diferencia dice a cuál.
+
+| Hipótesis | H₀ (nula) | H₁ (alternativa) | Pruebas | Corrección | Regla de decisión |
+|---|---|---|---|---|---|
+| **H1 · superioridad en RMSE** (por cada uno de los 12 rivales) | Δ_r = 0: PADRE-TCN y el rival tienen el mismo error | Δ_r ≠ 0 | Wilcoxon por estación (62 pares), Diebold–Mariano HLN y bootstrap estacionario sobre la serie horaria | Holm sobre los 12 contrastes, por prueba | Se afirma superioridad sobre r si **las tres** rechazan (máximo de los p ajustados < α), Δ_r < 0 y \|Δ_r\| > δ. H1 se acepta solo si eso ocurre con los 12 (unión-intersección) |
+| **H2a · intervalos** (por cada rival) | Δ^W_r = 0: los intervalos al 90 % son igual de buenos | Δ^W_r ≠ 0 | Las mismas tres pruebas, sobre el puntaje de Winkler | Holm sobre los 12 | Se acepta si las tres rechazan en los 12 contrastes y Δ^W_r < 0 en todos |
+| **H2b · no empeora frente a la TCN** | \|μ_d\| ≥ δ: no son equivalentes (μ_d = diferencia media de RMSE PADRE − TCN) | −δ < μ_d < δ: equivalentes | TOST, dos pruebas t unilaterales sobre las 40 diferencias pareadas (semilla, origen) | — (un solo contraste) | Equivalencia si las dos pruebas unilaterales rechazan con α = 0.05, es decir, si el IC 90 % de μ_d cae dentro de ±δ |
+| **Ablación** (por cada componente retirado) | La variante y el modelo completo tienen la misma métrica (RMSE, o Winkler para la dispersión) | Difieren | Las mismas tres pruebas | Holm dentro de la familia de la ablación (5 variantes) | El componente contribuye si las tres rechazan |
+| **Condición 4 · conjuntos adicionales** (por conjunto y rival) | Diferencia media de RMSE entre PADRE-TCN y el rival = 0 | ≠ 0 | t pareado y Wilcoxon sobre las corridas pareadas por origen y semilla | Holm sobre los 12 rivales de cada conjunto | Significativo si los dos p ajustados < α. La condición pide ser mejor que todos en ≥ 2 de 3 conjuntos y no ser peor con significancia en ninguno |
+| **Friedman con Iman–Davenport** (4 conjuntos, 13 modelos) | Todos los modelos tienen el mismo rango medio | Al menos uno difiere | F de Iman–Davenport; diferencia crítica de Nemenyi para las comparaciones posteriores | — | Rechazo si p < α |
+| **Model Confidence Set** | Todos los modelos del conjunto tienen la misma pérdida esperada | Alguno tiene pérdida mayor | Estadístico del máximo, bootstrap por bloques de 168 h | Procedimiento secuencial | Se eliminan modelos mientras se rechace; quedan dentro los de p_MCS > 0.10 |
+| **Mincer–Zarnowitz** (calibración del pronóstico) | a = 0 y b = 1 en y = a + b ŷ: pronóstico insesgado | a ≠ 0 o b ≠ 1 | Prueba de Wald conjunta con varianza HAC (23 rezagos) | — | Sin evidencia de sesgo si p > α |
+
+*Hipótesis estadísticas de cada comparación del E3. Las pruebas y las reglas de decisión son las del protocolo y de la
+evaluación ampliada; esta tabla solo las escribe en notación formal. Los supuestos que verifiqué para cada prueba están
+en la tabla de pruebas y supuestos, más abajo.*
+
 ## Potencia
 
 **Antes de las corridas (protocolo, sección 9).** Con la fórmula del enunciado,

@@ -45,6 +45,17 @@ aunque no rompa el techo, aporte algo que los demás no tienen.
   pre-registrado y potencia suficiente; evaluarlo en tres conjuntos de otra naturaleza; analizar su robustez,
   calibración, eficiencia e interpretabilidad; y exportarlo para inferencia.
 
+## Esquema metodológico
+
+```{figure} figuras/e3_esquema_metodologico.png
+:width: 100%
+:name: fig-esquema-metodologico
+
+Esquema metodológico del proyecto. Los pasos 1 a 3 vienen del E1 y del E2; del 4 al 8 son del E3. El diseño del
+modelo original se decidió solo con datos de desarrollo (2024); el tag del protocolo congeló las hipótesis, los rivales,
+las pruebas y el margen δ antes de la primera corrida confirmatoria, y la prueba de 2025 solo se usó después.
+```
+
 ## Mapa del Entregable 3
 
 | Capítulo | Contenido |
